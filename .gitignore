@@ -27,3 +27,4 @@ node_modules/
 .vercel/
 
 pdf-manifest.txt
+.release-id

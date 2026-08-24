@@ -732,12 +732,12 @@
 
     async function openReader(url, title) {
         document.getElementById("readerTitle").textContent = title || "";
-        document.getElementById("rDownload").href = url;
+        document.getElementById("rDownload").href = (window.pdfDownloadUrl ? window.pdfDownloadUrl(url) : url);
         reader.classList.add("open");
         document.body.style.overflow = "hidden";
         stage.innerHTML = '<div class="reader-loading"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda…</div>';
         try {
-            pdfDoc = await pdfjsLib.getDocument(url).promise;
+            pdfDoc = await pdfjsLib.getDocument(Object.assign({ url: url }, window.PDF_OPTS || {})).promise;
         } catch (e) {
             try {
                 pdfDoc = await pdfjsLib.getDocument(SAMPLE_PDF).promise;
