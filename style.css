@@ -1,0 +1,21 @@
+p {
+            color: rgb(104, 61, 1);
+            font: size 20px;; 
+            text-align:center;
+            border: solid;
+            border-color: chocolate;
+            border-width: 2px;
+            border-radius: 6px;
+            border-top-width:12px;
+
+    }
+        table,td,tr {
+            border: 2px dashed red;
+            border-collapse:collapse;
+
+        }
+        img {
+            width:100px;
+            border-radius:50px;
+
+        }

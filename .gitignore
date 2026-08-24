@@ -1,0 +1,27 @@
+# ============================================
+# Katta media — GitHub/Vercel ga chiqmaydi.
+# Bular tashqi storage (R2/B2) dan beriladi.
+# ============================================
+*.pdf
+*.mp4
+*.mp3
+*.avi
+*.mov
+
+# Kitob papkalari (to'liq storage ga ko'chadi)
+pdf/
+newbook/
+
+# Tizim fayllari
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Muhit va bog'liqliklar
+.env
+.env.*
+!.env.example
+node_modules/
+
+# Vercel
+.vercel/

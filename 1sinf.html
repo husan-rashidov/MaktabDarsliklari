@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Darsliklari — 1-11 sinflar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+         :root {
+            --blue: #2865ff;
+            --blue-dark: #1a47c4;
+            --blue-deep: #0c1e4e;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --bg: #e9eefb;
+            --surface: #ffffff;
+            --line: #e6ebf5;
+            --gold: #f5b301;
+            --radius: 18px;
+            --shadow-sm: 0 4px 14px rgba(15, 23, 42, .06);
+            --shadow-md: 0 14px 40px rgba(40, 101, 255, .14);
+            --shadow-lg: 0 30px 70px rgba(12, 30, 78, .18);
+            --container: 1180px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Manrope', system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 700; font-size: 1rem;
+            padding: 14px 28px; border-radius: 999px;
+            border: none; cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+        .btn-primary { background: var(--blue); color: #fff; box-shadow: var(--shadow-md); }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--blue-dark); box-shadow: 0 20px 45px rgba(40,101,255,.32); }
+        .btn-soft { background: #eef3ff; color: var(--blue); }
+        .btn-soft:hover { background: #dfe8ff; transform: translateY(-2px); }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand .logo {
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--blue), #5b8bff);
+            color: #fff; font-size: 20px;
+            border-radius: 13px; box-shadow: var(--shadow-md);
+        }
+        .brand b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.3px; }
+        .brand .brand-sub { display: block; font-size: .72rem; color: var(--muted); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+
+        /* Language switch */
+        .lang-switch { display: flex; gap: 4px; background: #eef3ff; padding: 4px; border-radius: 999px; }
+        .lang-switch button {
+            border: none; background: transparent; cursor: pointer;
+            font-family: inherit; font-weight: 700; font-size: .85rem;
+            color: var(--muted); padding: 7px 14px; border-radius: 999px;
+            transition: background .2s, color .2s;
+        }
+        .lang-switch button.active { background: var(--blue); color: #fff; box-shadow: var(--shadow-md); }
+
+        /* ===== HERO / CLASS SELECT ===== */
+        .hero { padding: 60px 0 20px; text-align: center; }
+        .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -1px; }
+        .hero p { color: var(--muted); font-weight: 500; margin-top: 10px; font-size: 1.05rem; }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+        }
+        .class-btn {
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px 10px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: var(--shadow-sm);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+        }
+        .class-btn .num { font-size: 1.9rem; font-weight: 800; color: var(--blue); line-height: 1; }
+        .class-btn .lbl { font-size: .8rem; font-weight: 600; color: var(--muted); }
+        .class-btn:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--blue); }
+        .class-btn.active { background: var(--blue); border-color: var(--blue); box-shadow: var(--shadow-md); }
+        .class-btn.active .num { color: #fff; }
+        .class-btn.active .lbl { color: rgba(255,255,255,.85); }
+
+        /* Kutubxona — sinf raqamlaridan ajralib tursin */
+        .class-btn.extra { background: #fff7e6; border-color: #f7e3b5; text-decoration: none; }
+        .class-btn.extra .num { font-size: 1.4rem; color: #d99a02; }
+        .class-btn.extra .lbl { color: #a97a02; }
+        .class-btn.extra:hover { background: var(--gold); border-color: var(--gold); }
+        .class-btn.extra:hover .num, .class-btn.extra:hover .lbl { color: #3a2a00; }
+
+        /* ===== BOOKS ===== */
+        .books { padding: 50px 0 70px; }
+        .books-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 34px; flex-wrap: wrap; }
+        .books-head h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.5px; }
+        .back-btn { background: none; border: none; cursor: pointer; font-family: inherit; font-weight: 700; color: var(--blue); display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; }
+        .back-btn:hover { text-decoration: underline; }
+
+        .books-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+        .book-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            width: 100%; max-width: 360px; justify-self: center;
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+        .book-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+
+        .book-cover {
+            position: relative; aspect-ratio: 4 / 3; max-height: 240px;
+            background: linear-gradient(135deg, #eef3ff, #dbe6ff);
+            display: grid; place-items: center; overflow: hidden;
+        }
+        .book-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+        .book-card:hover .book-cover img { transform: scale(1.06); }
+        .cover-icon {
+            width: 100%; height: 100%;
+            display: grid; place-items: center; align-content: center; gap: 10px;
+            color: #fff; text-align: center; padding: 16px;
+            transition: transform .4s ease;
+        }
+        .cover-icon i { font-size: 3.2rem; filter: drop-shadow(0 6px 14px rgba(0,0,0,.25)); }
+        .cover-icon span { font-size: 1rem; font-weight: 800; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0,0,0,.2); }
+        .book-card:hover .cover-icon { transform: scale(1.05); }
+        .cover-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform .4s ease;
+        }
+        .book-card:hover .cover-img { transform: scale(1.06); }
+        .book-badge { z-index: 2; }
+        .book-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: var(--gold); color: var(--ink);
+            font-size: .72rem; font-weight: 800; padding: 5px 12px;
+            border-radius: 999px; text-transform: uppercase; letter-spacing: .4px;
+        }
+
+        .book-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+        .book-body h3 { font-size: 1.12rem; font-weight: 800; letter-spacing: -.3px; }
+        .book-body p { color: var(--muted); font-size: .92rem; font-weight: 500; }
+        .book-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .book-actions .btn { flex: 1; justify-content: center; padding: 11px 16px; font-size: .9rem; }
+
+        .empty-hint { text-align: center; color: var(--muted); font-weight: 500; padding: 30px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 980px) {
+            .books-grid { grid-template-columns: repeat(2, 1fr); }
+            .class-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .books-grid { grid-template-columns: 1fr; }
+            .class-grid { grid-template-columns: repeat(3, 1fr); }
+            .brand .brand-sub { display: none; }
+            .nav { height: 66px; }
+        }
+
+        /* ===== PDF READER ===== */
+        .reader { position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column; background: #525659; }
+        .reader.open { display: flex; }
+        .reader-bar {
+            display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+            padding: 10px 14px; background: #eef3ff; color: var(--ink);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 2px 14px rgba(15,23,42,.08);
+        }
+        .reader-bar .title { font-weight: 700; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38%; }
+        .rbtn {
+            background: rgba(15,23,42,.06); color: var(--ink); border: none; cursor: pointer;
+            font-family: inherit; font-weight: 700; font-size: .95rem;
+            min-width: 38px; height: 38px; padding: 0 10px;
+            border-radius: 10px; display: inline-grid; place-items: center;
+            transition: background .2s, transform .15s; text-decoration: none;
+        }
+        .rbtn:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+        .zoom-val, .page-val { min-width: 50px; text-align: center; font-weight: 700; font-size: .82rem; color: var(--muted); }
+        .page-input { width: 48px; text-align: center; border: none; border-radius: 8px; padding: 7px 4px; font-family: inherit; font-weight: 700; }
+        .reader-stage {
+            flex: 1; overflow: auto; padding: 24px 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 18px;
+        }
+        .pdf-page { background: #fff; box-shadow: 0 6px 26px rgba(0,0,0,.45); width: 100%; }
+        .pdf-page canvas { display: block; width: 100%; height: auto; }
+        .reader-loading { color: #fff; padding: 50px; font-weight: 600; text-align: center; }
+        .reader-exit {
+            position: absolute; bottom: 24px; right: 24px; z-index: 10;
+            width: 56px; height: 56px; border-radius: 50%;
+            border: none; cursor: pointer;
+            background: var(--blue); color: #fff; font-size: 1.25rem;
+            box-shadow: 0 10px 30px rgba(40,101,255,.45);
+            display: grid; place-items: center;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+        .reader-exit:hover { transform: translateY(-3px) scale(1.05); background: var(--blue-dark); box-shadow: 0 16px 40px rgba(40,101,255,.55); }
+
+        /* O'qish rejimlari */
+        .reader.theme-night { background: #0b0f1a; }
+        .reader.theme-night .pdf-page { box-shadow: 0 6px 26px rgba(0,0,0,.7); }
+        .reader.theme-night .pdf-page canvas { filter: invert(1) hue-rotate(180deg); }
+        .reader.theme-sepia { background: #5c4a30; }
+        .reader.theme-sepia .pdf-page canvas { filter: sepia(.45) brightness(.96); }
+
+        @media (max-width: 700px) {
+            .reader-bar .title { display: none; }
+            .reader-bar { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <nav class="nav container">
+            <a href="./index.html" class="brand" data-aos="fade-right" data-aos-delay="100">
+                <span class="logo"><i class="fa-solid fa-book-open"></i></span>
+                <span>
+                    <b data-i18n="brand">Maktab Darsliklari</b>
+                    <span class="brand-sub" data-i18n="brandSub">Bilim — bir bosishda</span>
+                </span>
+            </a>
+            <div class="lang-switch" data-aos="fade-left" data-aos-delay="200">
+                <button data-lang="uz" class="active">UZ</button>
+                <button data-lang="ru">RU</button>
+                <button data-lang="en">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== CLASS SELECT ===== -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-i18n="heroTitle" data-aos="fade-up">Sinfingizni tanlang</h1>
+            <p data-i18n="heroSub" data-aos="fade-up" data-aos-delay="80">1-sinfdan 11-sinfgacha barcha darsliklar bir joyda</p>
+            <div class="class-grid" id="classGrid" data-aos="fade-up" data-aos-delay="150"></div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKS ===== -->
+    <section class="books" id="booksSection" style="display:none">
+        <div class="container">
+            <div class="books-head">
+                <h2 id="booksTitle"></h2>
+                <button class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Asosiy sahifaga qaytish</span></button>
+            </div>
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== PDF READER OVERLAY ===== -->
+    <div class="reader" id="reader">
+        <div class="reader-bar">
+            <span class="title" id="readerTitle"></span>
+            <button class="rbtn" id="rPrev" title="Oldingi sahifa">&lsaquo;</button>
+            <input class="page-input" id="rPageInput" type="number" min="1" value="1">
+            <span class="page-val">/ <span id="rPageTotal">0</span></span>
+            <button class="rbtn" id="rNext" title="Keyingi sahifa">&rsaquo;</button>
+            <button class="rbtn" id="rZoomOut" title="Kichiklashtirish">&minus;</button>
+            <span class="zoom-val" id="rZoomVal">100%</span>
+            <button class="rbtn" id="rZoomIn" title="Kattalashtirish">+</button>
+            <button class="rbtn" id="rTheme" title="Kun / Sepiya / Tun"><i class="fa-solid fa-circle-half-stroke"></i></button>
+            <button class="rbtn" id="rFull" title="To'liq ekran"><i class="fa-solid fa-expand"></i></button>
+            <a class="rbtn" id="rDownload" title="Yuklash" download><i class="fa-solid fa-download"></i></a>
+            <button class="rbtn" id="rClose" title="Yopish"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="reader-stage" id="readerStage"></div>
+        <button class="reader-exit" id="readerExit" title="Chiqish — sinflarni tanlash"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+    /* ========= INTERFEYS TARJIMALARI ========= */
+    const I18N = {
+        uz: {
+            brand: "Maktab Darsliklari", brandSub: "Bilim — bir bosishda",
+            heroTitle: "Sinfingizni tanlang", heroSub: "1-sinfdan 11-sinfgacha barcha darsliklar bir joyda",
+            classLabel: "sinf", back: "Asosiy sahifaga qaytish", library: "Kutubxona",
+            booksTitle: (n) => n + "-sinf darsliklari",
+            open: "Ochish", download: "Yuklash", badge: (n) => n + "-sinf"
+        },
+        ru: {
+            brand: "Школьные учебники", brandSub: "Знания — в один клик",
+            heroTitle: "Выберите свой класс", heroSub: "Все учебники с 1 по 11 класс в одном месте",
+            classLabel: "класс", back: "На главную", library: "Библиотека",
+            booksTitle: (n) => "Учебники " + n + " класса",
+            open: "Открыть", download: "Скачать", badge: (n) => n + " класс"
+        },
+        en: {
+            brand: "School Textbooks", brandSub: "Knowledge — in one click",
+            heroTitle: "Choose your grade", heroSub: "All textbooks from grade 1 to 11 in one place",
+            classLabel: "grade", back: "Back to home", library: "Library",
+            booksTitle: (n) => "Grade " + n + " textbooks",
+            open: "Open", download: "Download", badge: (n) => "Grade " + n
+        }
+    };
+
+    /* ======= KITOB FAYLLARI =======
+       Darsliklar ro'yxati books.json dan yuklanadi (uni download-books.ps1 yaratadi).
+       Tuzilishi:  { "1": [ {title, file}, ... ], "2": [...], ... }
+       Mahalliy fayl topilmasa, reader avtomatik namunaga qaytadi. */
+    const SAMPLE_PDF = "https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf";
+    let BOOKS = {};
+
+    async function loadBooks() {
+        try {
+            const r = await fetch("./books.json");
+            if (!r.ok) throw new Error("yo'q");
+            BOOKS = await r.json();
+        } catch (e) {
+            BOOKS = {};
+            console.warn("books.json topilmadi — download-books.ps1 ni ishga tushiring.");
+        }
+    }
+
+    /* Kitob nomiga qarab muqova belgisi, rangi va (bo'lsa) rasmini tanlaydi */
+    /* Eslatma: aniqroq qoidalar yuqorida turishi kerak (masalan "jismoniy" -> "tarbiya" dan oldin) */
+    const STYLE_RULES = [
+        { k:["alifbe"],                  img:"./alifbe.webp",                          icon:"fa-solid fa-spell-check",          grad:"linear-gradient(135deg,#2865ff,#5b8bff)" },
+        { k:["matematika","matem"],      img:"./math.webp",                            icon:"fa-solid fa-calculator",           grad:"linear-gradient(135deg,#f59e0b,#fbbf24)" },
+        { k:["algebra"],                 img:"./algebra.webp",                         icon:"fa-solid fa-square-root-variable", grad:"linear-gradient(135deg,#f97316,#fb923c)" },
+        { k:["geometr"],                 img:"./geometria.webp",                       icon:"fa-solid fa-shapes",               grad:"linear-gradient(135deg,#ec4899,#f472b6)" },
+        { k:["ona tili","ona-tili"],     img:"./ona%20tili.jpg",                       icon:"fa-solid fa-pen-fancy",            grad:"linear-gradient(135deg,#0ea5e9,#22d3ee)" },
+        { k:["oqish","o'qish"],          img:"./Oqish.jpg",                            icon:"fa-solid fa-book-open-reader",     grad:"linear-gradient(135deg,#14b8a6,#2dd4bf)" },
+        { k:["nutq"],                    img:"./Nutq%20ostirish%20maxsus.png",         icon:"fa-solid fa-comment-dots",         grad:"linear-gradient(135deg,#0ea5e9,#38bdf8)" },
+        { k:["adabiyot"],                img:"./adabiyot.png",                         icon:"fa-solid fa-feather-pointed",      grad:"linear-gradient(135deg,#8b5cf6,#a78bfa)" },
+        { k:["jismoniy"],                img:"./jismoniy%20tarbiya.png",               icon:"fa-solid fa-futbol",               grad:"linear-gradient(135deg,#22c55e,#4ade80)" },
+        { k:["tarbiya","odob"],          img:"./tarbiya.png",                          icon:"fa-solid fa-hand-holding-heart",   grad:"linear-gradient(135deg,#e11d48,#fb7185)" },
+        { k:["atrof"],                   img:"./atrofimizdagi%20olam.jpg",             icon:"fa-solid fa-earth-asia",           grad:"linear-gradient(135deg,#10b981,#34d399)" },
+        { k:["tabiat"],                  img:"./tabiat%20shunoslik.jpg",               icon:"fa-solid fa-leaf",                 grad:"linear-gradient(135deg,#16a34a,#4ade80)" },
+        { k:["odam","salomatlik"],       img:"./odam%20va%20uning%20salomatligi.jpg",  icon:"fa-solid fa-heart-pulse",          grad:"linear-gradient(135deg,#059669,#10b981)" },
+        { k:["botanika"],                img:"./botanika.png",                         icon:"fa-solid fa-seedling",             grad:"linear-gradient(135deg,#16a34a,#4ade80)" },
+        { k:["biologiya"],               img:"./biologiya.webp",                       icon:"fa-solid fa-dna",                  grad:"linear-gradient(135deg,#059669,#10b981)" },
+        { k:["geografiya"],              img:"./geografiya.jpg",                       icon:"fa-solid fa-earth-americas",       grad:"linear-gradient(135deg,#0284c7,#38bdf8)" },
+        { k:["astronomiya"],             img:"./astronomiya.jpg",                      icon:"fa-solid fa-meteor",               grad:"linear-gradient(135deg,#1e3a8a,#3b82f6)" },
+        { k:["tarix"],                   img:"./tarix.jpg",                            icon:"fa-solid fa-landmark",             grad:"linear-gradient(135deg,#b45309,#d97706)" },
+        { k:["fizika"],                  img:"./fizika.png",                           icon:"fa-solid fa-atom",                 grad:"linear-gradient(135deg,#6366f1,#818cf8)" },
+        { k:["kimyo"],                   img:"./kimyo.jpg",                            icon:"fa-solid fa-flask",                grad:"linear-gradient(135deg,#db2777,#f472b6)" },
+        { k:["informatika"],             img:"./informatika.jpg",                      icon:"fa-solid fa-laptop-code",          grad:"linear-gradient(135deg,#0f172a,#334155)" },
+        { k:["ingliz","ingiliz"],        img:"./ingiliz%20tili.jpg",                   icon:"fa-solid fa-language",             grad:"linear-gradient(135deg,#dc2626,#f87171)" },
+        { k:["rus tili","rus-tili"],     img:"./rus%20tili.webp",                      icon:"fa-solid fa-comments",             grad:"linear-gradient(135deg,#7c3aed,#a78bfa)" },
+        { k:["nemis"],                   img:"./nemis%20tili.jpg",                     icon:"fa-solid fa-language",             grad:"linear-gradient(135deg,#0891b2,#22d3ee)" },
+        { k:["fransuz","frantsuz"],      img:"./fransuz%20tili.png",                   icon:"fa-solid fa-language",             grad:"linear-gradient(135deg,#0891b2,#22d3ee)" },
+        { k:["musiqa"],                  img:"./musiqa.jpg",                           icon:"fa-solid fa-music",                grad:"linear-gradient(135deg,#9333ea,#c084fc)" },
+        { k:["texnologiya","mehnat"],    img:"./texnologiya.jpg",                      icon:"fa-solid fa-screwdriver-wrench",   grad:"linear-gradient(135deg,#475569,#64748b)" },
+        { k:["tasviriy","sanat","chizmachilik"], img:"./tasviriy%20san'at.jpg",        icon:"fa-solid fa-palette",              grad:"linear-gradient(135deg,#f43f5e,#fb7185)" },
+        { k:["manaviyat","ma'naviyat"],  img:"./manaviyat%20asoslari.jpg",             icon:"fa-solid fa-mosque",               grad:"linear-gradient(135deg,#0891b2,#06b6d4)" },
+        { k:["milliy istiqlol","istiqlol"], img:"./Milliy%20istiqlol%20goyasi.jpg",    icon:"fa-solid fa-flag",                 grad:"linear-gradient(135deg,#0e7490,#06b6d4)" },
+        { k:["vatan"],                   img:"./vatan%20tuygusi.jpg",                  icon:"fa-solid fa-shield-heart",         grad:"linear-gradient(135deg,#15803d,#22c55e)" },
+        { k:["tayyorgarlik","chaquv","chaqiruv"], img:"./Chaquvga%20qadar%20boshlangich%20tayyorgarlik.jpg", icon:"fa-solid fa-shield-halved", grad:"linear-gradient(135deg,#334155,#64748b)" },
+        { k:["tadbirkorlik","tatbirkorlik","iqtisod"], img:"./tatbirkorlik.jpg",       icon:"fa-solid fa-coins",                grad:"linear-gradient(135deg,#ca8a04,#facc15)" },
+        { k:["huquq","konstitutsiya"],   img:"./huquq.jpg",                            icon:"fa-solid fa-scale-balanced",       grad:"linear-gradient(135deg,#0d9488,#2dd4bf)" },
+        { k:["yozuv"],                   icon:"fa-solid fa-pen",                       grad:"linear-gradient(135deg,#3b82f6,#60a5fa)" }
+    ];
+    const STYLE_DEFAULT = { icon:"fa-solid fa-book", grad:"linear-gradient(135deg,#475569,#94a3b8)" };
+
+    function styleFor(title) {
+        const t = (title || "").toLowerCase();
+        for (const r of STYLE_RULES) if (r.k.some(w => t.includes(w))) return r;
+        return STYLE_DEFAULT;
+    }
+
+    /* Rasm yuklanmasa — ikonkali muqovaga qaytaradi */
+    function imgFallback(img) {
+        const d = document.createElement("div");
+        d.className = "cover-icon";
+        d.style.background = img.dataset.grad;
+        d.innerHTML = '<i class="' + img.dataset.icon + '"></i><span>' + img.dataset.title + '</span>';
+        img.replaceWith(d);
+    }
+    window.imgFallback = imgFallback;
+
+    /* ========= HOLAT ========= */
+    let lang = localStorage.getItem("lang") || "uz";
+    let currentClass = null;
+
+    const $classGrid = document.getElementById("classGrid");
+    const $booksSection = document.getElementById("booksSection");
+    const $booksGrid = document.getElementById("booksGrid");
+    const $booksTitle = document.getElementById("booksTitle");
+
+    /* ===== Sinf tugmalarini chizish ===== */
+    function renderClasses() {
+        $classGrid.innerHTML = "";
+        for (let n = 1; n <= 11; n++) {
+            const btn = document.createElement("button");
+            btn.className = "class-btn" + (currentClass === n ? " active" : "");
+            btn.innerHTML = `<span class="num">${n}</span><span class="lbl">${I18N[lang].classLabel}</span>`;
+            btn.onclick = () => selectClass(n);
+            $classGrid.appendChild(btn);
+        }
+        /* 11-sinfdan keyin — kutubxona (qo'shimcha kitoblar) sahifasiga havola */
+        const lib = document.createElement("a");
+        lib.className = "class-btn extra";
+        lib.href = "./qoshimcha.html";
+        lib.innerHTML = `<span class="num"><i class="fa-solid fa-book-bookmark"></i></span><span class="lbl">${I18N[lang].library}</span>`;
+        $classGrid.appendChild(lib);
+    }
+
+    /* ===== Tanlangan sinf darsliklarini chizish ===== */
+    function renderBooks() {
+        if (!currentClass) { $booksSection.style.display = "none"; return; }
+        const t = I18N[lang];
+        $booksTitle.textContent = t.booksTitle(currentClass);
+        $booksGrid.innerHTML = "";
+
+        const list = BOOKS[currentClass] || [];
+        if (!list.length) {
+            $booksGrid.innerHTML = '<p class="empty-hint">Bu sinf uchun darsliklar hali yuklanmagan.<br>download-books.ps1 ni ishga tushiring.</p>';
+            $booksSection.style.display = "block";
+            return;
+        }
+
+        list.forEach((b, i) => {
+            const st = styleFor(b.title);
+            const pdf = "./" + b.file;
+            const titleAttr = (b.title || "").replace(/"/g, "&quot;");
+            const cover = st.img
+                ? `<img class="cover-img" src="${st.img}" alt="${b.title}" loading="lazy" data-grad="${st.grad}" data-icon="${st.icon}" data-title="${titleAttr}" onerror="imgFallback(this)">`
+                : `<div class="cover-icon" style="background:${st.grad}"><i class="${st.icon}"></i><span>${b.title}</span></div>`;
+            const card = document.createElement("article");
+            card.className = "book-card";
+            card.setAttribute("data-aos", "fade-up");
+            card.setAttribute("data-aos-delay", (i % 3) * 100);
+            card.innerHTML = `
+                <div class="book-cover">
+                    <span class="book-badge">${t.badge(currentClass)}</span>
+                    ${cover}
+                </div>
+                <div class="book-body">
+                    <h3>${b.title}</h3>
+                    <p>${currentClass}-${I18N.uz.classLabel}</p>
+                    <div class="book-actions">
+                        <button class="btn btn-primary open-book" data-pdf="${pdf}" data-title="${titleAttr}"><i class="fa-solid fa-book-open"></i> ${t.open}</button>
+                        <a href="${pdf}" download class="btn btn-soft"><i class="fa-solid fa-download"></i> ${t.download}</a>
+                    </div>
+                </div>`;
+            $booksGrid.appendChild(card);
+        });
+
+        $booksSection.style.display = "block";
+        AOS.refreshHard();
+    }
+
+    /* ===== Statik interfeys matnlari ===== */
+    function applyStaticI18n() {
+        const t = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (typeof t[key] === "string") el.textContent = t[key];
+        });
+        document.documentElement.lang = lang;
+        document.querySelectorAll(".lang-switch button").forEach(b =>
+            b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    /* ===== Hodisalar ===== */
+    function selectClass(n, doScroll = true) {
+        currentClass = n;
+        renderClasses();
+        renderBooks();
+        if (doScroll) $booksSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach(b => {
+        b.onclick = () => {
+            lang = b.dataset.lang;
+            localStorage.setItem("lang", lang);
+            applyStaticI18n();
+            renderClasses();
+            renderBooks();
+        };
+    });
+
+    function goBackToClasses() {
+        // sinf tanlash bo'limi shu sahifaning tepasida — shunchaki yuqoriga qaytamiz
+        document.querySelector(".hero").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* Tugma endi bosh sahifaga qaytaradi (reader ichidagi chiqish tugmasi esa sinflarga qaytadi) */
+    document.getElementById("backBtn").onclick = () => { location.href = "./index.html"; };
+
+    /* ========= PDF READER ========= */
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const reader = document.getElementById("reader");
+    const stage = document.getElementById("readerStage");
+    const THEMES = ["day", "sepia", "night"];
+
+    let pdfDoc = null;
+    let pdfZoom = 1.2;          // ko'rsatish kattaligi
+    const RENDER_SCALE = 2;     // aniqlik uchun yuqori chizish
+    let themeIdx = 0;
+    let pageDivs = [];
+    let natW = 0, natH = 0;     // sahifaning tabiiy o'lchami
+    let pageObserver = null;
+
+    async function openReader(url, title) {
+        document.getElementById("readerTitle").textContent = title || "";
+        document.getElementById("rDownload").href = url;
+        reader.classList.add("open");
+        document.body.style.overflow = "hidden";
+        stage.innerHTML = '<div class="reader-loading"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda…</div>';
+        try {
+            pdfDoc = await pdfjsLib.getDocument(url).promise;
+        } catch (e) {
+            // Mahalliy darslik topilmadi — namunaga qaytamiz
+            try {
+                pdfDoc = await pdfjsLib.getDocument(SAMPLE_PDF).promise;
+                document.getElementById("rDownload").href = SAMPLE_PDF;
+                document.getElementById("readerTitle").textContent = (title || "") + " — (namuna: darslik hali yuklanmagan)";
+            } catch (e2) {
+                stage.innerHTML = '<div class="reader-loading">Faylni ochib bo\'lmadi.<br>PDF mavjudligini yoki internetni tekshiring.</div>';
+                return;
+            }
+        }
+        document.getElementById("rPageTotal").textContent = pdfDoc.numPages;
+        document.getElementById("rPageInput").max = pdfDoc.numPages;
+        document.getElementById("rPageInput").value = 1;
+        await buildPages();
+    }
+
+    async function buildPages() {
+        stage.innerHTML = "";
+        pageDivs = [];
+        if (pageObserver) pageObserver.disconnect();
+        pageObserver = new IntersectionObserver(onIntersect, { root: stage, rootMargin: "400px 0px" });
+
+        const p1 = await pdfDoc.getPage(1);
+        const vp = p1.getViewport({ scale: 1 });
+        natW = vp.width; natH = vp.height;
+
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+            const div = document.createElement("div");
+            div.className = "pdf-page";
+            div.dataset.page = i;
+            div.dataset.rendered = "0";
+            div.style.aspectRatio = (natW / natH).toFixed(4);
+            pageDivs.push(div);
+            stage.appendChild(div);
+            pageObserver.observe(div); 
+        }
+        applyZoom();
+    }
+
+    function onIntersect(entries) {
+        entries.forEach(en => {
+            if (en.isIntersecting && en.target.dataset.rendered === "0") {
+                renderPage(parseInt(en.target.dataset.page, 10), en.target);
+            }
+        });
+    }
+
+    async function renderPage(num, div) {
+        div.dataset.rendered = "1";
+        const page = await pdfDoc.getPage(num);
+        const vp = page.getViewport({ scale: RENDER_SCALE });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        div.innerHTML = "";
+        div.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    }
+
+    function applyZoom() {
+        const w = Math.round(natW * pdfZoom);
+        pageDivs.forEach(d => { d.style.width = w + "px"; d.style.maxWidth = "100%"; });
+        document.getElementById("rZoomVal").textContent = Math.round(pdfZoom * 100) + "%";
+    }
+
+    function setZoom(delta) {
+        pdfZoom = Math.min(3, Math.max(0.5, pdfZoom + delta));
+        applyZoom();
+    }
+
+    function goToPage(n) {
+        n = Math.min(pdfDoc.numPages, Math.max(1, n));
+        const div = pageDivs[n - 1];
+        if (div) div.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function updateCurrentPage() {
+        const mid = stage.scrollTop + stage.clientHeight / 2;
+        let cur = 1;
+        for (let i = 0; i < pageDivs.length; i++) {
+            if (pageDivs[i].offsetTop <= mid) cur = i + 1; else break;
+        }
+        document.getElementById("rPageInput").value = cur;
+    }
+
+    function closeReader() {
+        reader.classList.remove("open");
+        document.body.style.overflow = "";
+        stage.innerHTML = "";
+        pdfDoc = null;
+    }
+
+    /* Reader hodisalari */
+    $booksGrid.addEventListener("click", e => {
+        const b = e.target.closest(".open-book");
+        if (b) openReader(b.dataset.pdf, b.dataset.title);
+    });
+    document.getElementById("rClose").onclick = closeReader;
+    document.getElementById("readerExit").onclick = () => {
+        closeReader();
+        goBackToClasses();
+    };
+    document.getElementById("rZoomIn").onclick = () => setZoom(+0.15);
+    document.getElementById("rZoomOut").onclick = () => setZoom(-0.15);
+    document.getElementById("rPrev").onclick = () => goToPage((+document.getElementById("rPageInput").value) - 1);
+    document.getElementById("rNext").onclick = () => goToPage((+document.getElementById("rPageInput").value) + 1);
+    document.getElementById("rPageInput").onchange = (e) => goToPage(+e.target.value);
+    document.getElementById("rTheme").onclick = () => {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+        reader.classList.remove("theme-day", "theme-sepia", "theme-night");
+        reader.classList.add("theme-" + THEMES[themeIdx]);
+    };
+    document.getElementById("rFull").onclick = () => {
+        if (!document.fullscreenElement) reader.requestFullscreen?.();
+        else document.exitFullscreen?.();
+    };
+    stage.addEventListener("scroll", updateCurrentPage, { passive: true });
+
+    document.addEventListener("keydown", e => {
+        if (!reader.classList.contains("open")) return;
+        if (e.key === "Escape") closeReader();
+        else if (e.key === "+" || e.key === "=") setZoom(+0.15);
+        else if (e.key === "-") setZoom(-0.15);
+    });
+
+    /* ===== Ishga tushirish ===== */
+    AOS.init({ duration: 700, easing: "ease-out-cubic", once: true, offset: 80 });
+    applyStaticI18n();
+    renderClasses();
+
+    const wantedClass = parseInt(new URLSearchParams(window.location.search).get("sinf"), 10);
+    loadBooks().then(() => {
+        if (wantedClass >= 1 && wantedClass <= 11) {
+            // index.html dan kelindi — sinf tanlash bo'limi tepada qoladi, tanlangan sinf kitoblari pastda chiqadi
+            selectClass(wantedClass, false);
+        }
+    });
+    </script>
+</body>
+</html>

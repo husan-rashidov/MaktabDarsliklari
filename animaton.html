@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> <style>
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: purple;
+            animation-name: box;
+            animation-duration: 7s;
+           animation-iteration-count: infinite;
+        }   
+        .container{
+            border: 2px solid black;
+            width: 1200px;
+            height: 600px;
+            background-color: burlywood;
+            
+        } .box img{
+            width: 100px;
+            height: 100px;
+        } @keyframes box {
+            0%{
+                transform: scale(1) translate(0,0); 
+            } 20%{
+                transform: scale(1) translate(0,500px);
+            }  50%{
+                transform:scale(1) translate(1100px,500px) ;
+            } 75%{
+                transform: scale(1) translate(1100px,0);
+            }
+            100%{
+                transform: scale(1) translate(0,0); 
+
+            }
+        }  .world{
+            border: 2px solid green;
+            height: 640px;
+           width:1300px;
+           position: relative;
+           background-color: greenyellow;
+           
+           
+
+        } .world img{
+            width: 80px;
+            height: 80px;
+            animation-name: ball;
+            animation-duration: 5s;
+            animation-iteration-count: infinite;
+        } .border{
+            width: 50px;
+            height: 300px;
+            border: solid black;
+            position: absolute;
+            top: 150px;
+            left: 1250px;
+            
+        }  @keyframes ball {
+            25%{
+                transform: translate(1175px,375px);
+            } 50%{
+                transform: translate( 1235px,320px);
+            }
+        }
+        
+        
+        
+    </style>
+</head>
+<body>
+    <h1>Css Animation</h1>
+   
+    <div class="container">
+        <audio src="./Chezile - Beanie (Lyrics).mp3" autoplay loop></audio>        <div class="box"><img src="https://marketplace.canva.com/8-1Kc/MAGoQJ8-1Kc/1/tl/canva-ginger-cat-with-paws-raised-in-air-MAGoQJ8-1Kc.jpg" alt=""></div>
+        
+    </div>
+    <div class="world">
+        
+            <img src="./football.png" alt="">
+          <div class="border">  
+        </div>
+        
+
+    </div>
+</body>
+</html>

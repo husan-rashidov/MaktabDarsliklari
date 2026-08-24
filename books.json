@@ -1,0 +1,828 @@
+﻿{
+    "1":  [
+              {
+                  "title":  "Alifbe",
+                  "file":  "pdf/1/1-sinf-alifbe.pdf"
+              },
+              {
+                  "title":  "Atrofimizdagi olam",
+                  "file":  "pdf/1/1-sinf-atrofimizdagi-olam.pdf"
+              },
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/1/1-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/1/1-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/1/1-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Matematika",
+                  "file":  "pdf/1/1-sinf-matematika.pdf"
+              },
+              {
+                  "title":  "Matematika daftari",
+                  "file":  "pdf/1/1-sinf-matematika-daftari.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/1/1-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/1/1-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Nutq ostirish maxsus",
+                  "file":  "pdf/1/1-sinf-nutq-ostirish-maxsus.pdf"
+              },
+              {
+                  "title":  "Odobnoma",
+                  "file":  "pdf/1/1-sinf-odobnoma.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/1/1-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Oqish",
+                  "file":  "pdf/1/1-sinf-oqish.pdf"
+              },
+              {
+                  "title":  "Tarbiya",
+                  "file":  "pdf/1/1-sinf-tarbiya.pdf"
+              },
+              {
+                  "title":  "Tasviriy sanat",
+                  "file":  "pdf/1/1-sinf-tasviriy-sanat.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/1/1-sinf-texnologiya.pdf"
+              },
+              {
+                  "title":  "Yozuv daftari",
+                  "file":  "pdf/1/1-sinf-yozuv-daftari.pdf"
+              }
+          ],
+    "2":  [
+              {
+                  "title":  "Atrofimizdagi olam",
+                  "file":  "pdf/2/2-sinf-atrofimizdagi-olam.pdf"
+              },
+              {
+                  "title":  "Fransuz tili daftar",
+                  "file":  "pdf/2/2-sinf-fransuz-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/2/2-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili daftar",
+                  "file":  "pdf/2/2-sinf-ingliz-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/2/2-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Matematika",
+                  "file":  "pdf/2/2-sinf-matematika.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/2/2-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/2/2-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Nemis tili daftar",
+                  "file":  "pdf/2/2-sinf-nemis-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Odobnoma",
+                  "file":  "pdf/2/2-sinf-odobnoma.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/2/2-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Oqish",
+                  "file":  "pdf/2/2-sinf-oqish.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/2/2-sinf-rus-tili.pdf"
+              },
+              {
+                  "title":  "Tarbiya",
+                  "file":  "pdf/2/2-sinf-tarbiya.pdf"
+              },
+              {
+                  "title":  "Tasviriy sanat",
+                  "file":  "pdf/2/2-sinf-tasviriy-sanat.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/2/2-sinf-texnologiya.pdf"
+              }
+          ],
+    "3":  [
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/3/3-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Fransuz tili daftar",
+                  "file":  "pdf/3/3-sinf-fransuz-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/3/3-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili daftar",
+                  "file":  "pdf/3/3-sinf-ingliz-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/3/3-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Matematika",
+                  "file":  "pdf/3/3-sinf-matematika.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/3/3-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/3/3-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Nemis tili daftar",
+                  "file":  "pdf/3/3-sinf-nemis-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Odobnoma",
+                  "file":  "pdf/3/3-sinf-odobnoma.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/3/3-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Oqish",
+                  "file":  "pdf/3/3-sinf-oqish.pdf"
+              },
+              {
+                  "title":  "Oqish metodika",
+                  "file":  "pdf/3/3-sinf-oqish-metodika.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/3/3-sinf-rus-tili.pdf"
+              },
+              {
+                  "title":  "Tabiatshunoslik",
+                  "file":  "pdf/3/3-sinf-tabiatshunoslik.pdf"
+              },
+              {
+                  "title":  "Tarbiya",
+                  "file":  "pdf/3/3-sinf-tarbiya.pdf"
+              },
+              {
+                  "title":  "Tasviriy sanat",
+                  "file":  "pdf/3/3-sinf-tasviriy-sanat.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/3/3-sinf-texnologiya.pdf"
+              }
+          ],
+    "4":  [
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/4/4-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/4/4-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili daftar",
+                  "file":  "pdf/4/4-sinf-ingliz-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/4/4-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Matematika",
+                  "file":  "pdf/4/4-sinf-matematika.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/4/4-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/4/4-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Nemis tili daftar",
+                  "file":  "pdf/4/4-sinf-nemis-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Odobnoma",
+                  "file":  "pdf/4/4-sinf-odobnoma.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/4/4-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Oqish",
+                  "file":  "pdf/4/4-sinf-oqish.pdf"
+              },
+              {
+                  "title":  "Oqish metodika",
+                  "file":  "pdf/4/4-sinf-oqish-metodika.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/4/4-sinf-rus-tili.pdf"
+              },
+              {
+                  "title":  "Tabiatshunoslik",
+                  "file":  "pdf/4/4-sinf-tabiatshunoslik.pdf"
+              },
+              {
+                  "title":  "Tasviriy sanat",
+                  "file":  "pdf/4/4-sinf-tasviriy-sanat.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/4/4-sinf-texnologiya.pdf"
+              }
+          ],
+    "5":  [
+              {
+                  "title":  "Adabiyot",
+                  "file":  "pdf/5/5-sinf-adabiyot.pdf"
+              },
+              {
+                  "title":  "Biologiya",
+                  "file":  "pdf/5/5-sinf-biologiya.pdf"
+              },
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/5/5-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Fransuz tili daftar",
+                  "file":  "pdf/5/5-sinf-fransuz-tili-daftar.pdf"
+              },
+              {
+                  "title":  "Fransuz tili metodika",
+                  "file":  "pdf/5/5-sinf-fransuz-tili-metodika.pdf"
+              },
+              {
+                  "title":  "Geografiya",
+                  "file":  "pdf/5/5-sinf-geografiya.pdf"
+              },
+              {
+                  "title":  "Informatika",
+                  "file":  "pdf/5/5-sinf-informatika.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/5/5-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili metodika",
+                  "file":  "pdf/5/5-sinf-ingliz-tili-metodika.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya 5 6",
+                  "file":  "pdf/5/5-sinf-jismoniy-tarbiya-5-6.pdf"
+              },
+              {
+                  "title":  "Matematika 1 qism",
+                  "file":  "pdf/5/5-sinf-matematika-1-qism.pdf"
+              },
+              {
+                  "title":  "Matematika 2 qism",
+                  "file":  "pdf/5/5-sinf-matematika-2-qism.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/5/5-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/5/5-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Nemis tili metodika",
+                  "file":  "pdf/5/5-sinf-nemis-tili-metodika.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/5/5-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/5/5-sinf-rus-tili.pdf"
+              },
+              {
+                  "title":  "Tarixdan hikoyalar",
+                  "file":  "pdf/5/5-sinf-tarixdan-hikoyalar.pdf"
+              }
+          ],
+    "6":  [
+              {
+                  "title":  "Adabiyot 1 qism",
+                  "file":  "pdf/6/6-sinf-adabiyot-1-qism.pdf"
+              },
+              {
+                  "title":  "Adabiyot 2 qism",
+                  "file":  "pdf/6/6-sinf-adabiyot-2-qism.pdf"
+              },
+              {
+                  "title":  "Botanika",
+                  "file":  "pdf/6/6-sinf-botanika.pdf"
+              },
+              {
+                  "title":  "Fizika",
+                  "file":  "pdf/6/6-sinf-fizika.pdf"
+              },
+              {
+                  "title":  "Fizika afudm",
+                  "file":  "pdf/6/6-sinf-fizika-afudm.pdf"
+              },
+              {
+                  "title":  "Fransuz tili metodika",
+                  "file":  "pdf/6/6-sinf-fransuz-tili-metodika.pdf"
+              },
+              {
+                  "title":  "Geografiya",
+                  "file":  "pdf/6/6-sinf-geografiya.pdf"
+              },
+              {
+                  "title":  "Informatika",
+                  "file":  "pdf/6/6-sinf-informatika.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/6/6-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Ingliz tili metodika",
+                  "file":  "pdf/6/6-sinf-ingliz-tili-metodika.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/6/6-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Matematika",
+                  "file":  "pdf/6/6-sinf-matematika.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/6/6-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/6/6-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/6/6-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Qadimgi dunyo tarixi",
+                  "file":  "pdf/6/6-sinf-qadimgi-dunyo-tarixi.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/6/6-sinf-rus-tili.pdf"
+              },
+              {
+                  "title":  "Tasviriy sanat",
+                  "file":  "pdf/6/6-sinf-tasviriy-sanat.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/6/6-sinf-texnologiya.pdf"
+              },
+              {
+                  "title":  "Vatan tuygusi",
+                  "file":  "pdf/6/6-sinf-vatan-tuygusi.pdf"
+              }
+          ],
+    "7":  [
+              {
+                  "title":  "Adabiyot",
+                  "file":  "pdf/7/7-sinf-adabiyot.pdf"
+              },
+              {
+                  "title":  "Algebra",
+                  "file":  "pdf/7/7-sinf-algebra.pdf"
+              },
+              {
+                  "title":  "Fizika",
+                  "file":  "pdf/7/7-sinf-fizika.pdf"
+              },
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/7/7-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Geografiya",
+                  "file":  "pdf/7/7-sinf-geografiya.pdf"
+              },
+              {
+                  "title":  "Geometriya",
+                  "file":  "pdf/7/7-sinf-geometriya.pdf"
+              },
+              {
+                  "title":  "Informatika",
+                  "file":  "pdf/7/7-sinf-informatika.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/7/7-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Jahon tarixi",
+                  "file":  "pdf/7/7-sinf-jahon-tarixi.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/7/7-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Kimyo",
+                  "file":  "pdf/7/7-sinf-kimyo.pdf"
+              },
+              {
+                  "title":  "Milliy istiqlol goyasi",
+                  "file":  "pdf/7/7-sinf-milliy-istiqlol-goyasi.pdf"
+              },
+              {
+                  "title":  "Musiqa",
+                  "file":  "pdf/7/7-sinf-musiqa.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/7/7-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/7/7-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Ozbekiston tarixi",
+                  "file":  "pdf/7/7-sinf-ozbekiston-tarixi.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/7/7-sinf-rus-tili.pdf"
+              }
+          ],
+    "8":  [
+              {
+                  "title":  "Adabiyot",
+                  "file":  "pdf/8/8-sinf-adabiyot.pdf"
+              },
+              {
+                  "title":  "Algebra",
+                  "file":  "pdf/8/8-sinf-algebra.pdf"
+              },
+              {
+                  "title":  "Chizmachilik",
+                  "file":  "pdf/8/8-sinf-chizmachilik.pdf"
+              },
+              {
+                  "title":  "Fizika",
+                  "file":  "pdf/8/8-sinf-fizika.pdf"
+              },
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/8/8-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Geometriya",
+                  "file":  "pdf/8/8-sinf-geometriya.pdf"
+              },
+              {
+                  "title":  "Ijtimoiy iqtisodiy geografiya",
+                  "file":  "pdf/8/8-sinf-ijtimoiy-iqtisodiy-geografiya.pdf"
+              },
+              {
+                  "title":  "Informatika",
+                  "file":  "pdf/8/8-sinf-informatika.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/8/8-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Iqtisodiy bilim asoslari",
+                  "file":  "pdf/8/8-sinf-iqtisodiy-bilim-asoslari.pdf"
+              },
+              {
+                  "title":  "Jahon tarixi",
+                  "file":  "pdf/8/8-sinf-jahon-tarixi.pdf"
+              },
+              {
+                  "title":  "Jismoniy tarbiya",
+                  "file":  "pdf/8/8-sinf-jismoniy-tarbiya.pdf"
+              },
+              {
+                  "title":  "Kimyo",
+                  "file":  "pdf/8/8-sinf-kimyo.pdf"
+              },
+              {
+                  "title":  "Milliy istiqlol goyasi",
+                  "file":  "pdf/8/8-sinf-milliy-istiqlol-goyasi.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/8/8-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Odam va uning salomatligi",
+                  "file":  "pdf/8/8-sinf-odam-va-uning-salomatligi.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/8/8-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Ozbekiston davlati va huquqi asoslari",
+                  "file":  "pdf/8/8-sinf-ozbekiston-davlati-va-huquqi-asoslari.pdf"
+              },
+              {
+                  "title":  "Ozbekiston tarixi",
+                  "file":  "pdf/8/8-sinf-ozbekiston-tarixi.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/8/8-sinf-texnologiya.pdf"
+              }
+          ],
+    "9":  [
+              {
+                  "title":  "Adabiyot",
+                  "file":  "pdf/9/9-sinf-adabiyot.pdf"
+              },
+              {
+                  "title":  "Algebra",
+                  "file":  "pdf/9/9-sinf-algebra.pdf"
+              },
+              {
+                  "title":  "Biologiya",
+                  "file":  "pdf/9/9-sinf-biologiya.pdf"
+              },
+              {
+                  "title":  "Chizmachilik",
+                  "file":  "pdf/9/9-sinf-chizmachilik.pdf"
+              },
+              {
+                  "title":  "Fizika",
+                  "file":  "pdf/9/9-sinf-fizika.pdf"
+              },
+              {
+                  "title":  "Fransuz tili",
+                  "file":  "pdf/9/9-sinf-fransuz-tili.pdf"
+              },
+              {
+                  "title":  "Geometriya",
+                  "file":  "pdf/9/9-sinf-geometriya.pdf"
+              },
+              {
+                  "title":  "Informatika",
+                  "file":  "pdf/9/9-sinf-informatika.pdf"
+              },
+              {
+                  "title":  "Ingliz tili",
+                  "file":  "pdf/9/9-sinf-ingliz-tili.pdf"
+              },
+              {
+                  "title":  "Iqtisodiy bilimlar",
+                  "file":  "pdf/9/9-sinf-iqtisodiy-bilimlar.pdf"
+              },
+              {
+                  "title":  "Jahon ijtimoiy iqtisodiy geografiyasi",
+                  "file":  "pdf/9/9-sinf-jahon-ijtimoiy-iqtisodiy-geografiyasi.pdf"
+              },
+              {
+                  "title":  "Jahon tarixi",
+                  "file":  "pdf/9/9-sinf-jahon-tarixi.pdf"
+              },
+              {
+                  "title":  "Kimyo",
+                  "file":  "pdf/9/9-sinf-kimyo.pdf"
+              },
+              {
+                  "title":  "Konstitutsiyaviy huquq asoslari",
+                  "file":  "pdf/9/9-sinf-konstitutsiyaviy-huquq-asoslari.pdf"
+              },
+              {
+                  "title":  "Milliy istiqlol goyasi",
+                  "file":  "pdf/9/9-sinf-milliy-istiqlol-goyasi.pdf"
+              },
+              {
+                  "title":  "Nemis tili",
+                  "file":  "pdf/9/9-sinf-nemis-tili.pdf"
+              },
+              {
+                  "title":  "Ona tili",
+                  "file":  "pdf/9/9-sinf-ona-tili.pdf"
+              },
+              {
+                  "title":  "Ozbekiston tarixi",
+                  "file":  "pdf/9/9-sinf-ozbekiston-tarixi.pdf"
+              },
+              {
+                  "title":  "Rus tili",
+                  "file":  "pdf/9/9-sinf-rus-tili.pdf"
+              },
+              {
+                  "title":  "Texnologiya",
+                  "file":  "pdf/9/9-sinf-texnologiya.pdf"
+              }
+          ],
+    "10":  [
+               {
+                   "title":  "Adabiyot 1 qism",
+                   "file":  "pdf/10/10-sinf-adabiyot-1-qism.pdf"
+               },
+               {
+                   "title":  "Biologiya",
+                   "file":  "pdf/10/10-sinf-biologiya.pdf"
+               },
+               {
+                   "title":  "Chaquvga qadar boshlangich tayyorgarlik",
+                   "file":  "pdf/10/10-sinf-chaquvga-qadar-boshlangich-tayyorgarlik.pdf"
+               },
+               {
+                   "title":  "Davlat va huquq",
+                   "file":  "pdf/10/10-sinf-davlat-va-huquq.pdf"
+               },
+               {
+                   "title":  "Dunyo dinlari tarixi",
+                   "file":  "pdf/10/10-sinf-dunyo-dinlari-tarixi.pdf"
+               },
+               {
+                   "title":  "Fizika",
+                   "file":  "pdf/10/10-sinf-fizika.pdf"
+               },
+               {
+                   "title":  "Fransuz tili",
+                   "file":  "pdf/10/10-sinf-fransuz-tili.pdf"
+               },
+               {
+                   "title":  "Geografiya",
+                   "file":  "pdf/10/10-sinf-geografiya.pdf"
+               },
+               {
+                   "title":  "Geometriya",
+                   "file":  "pdf/10/10-sinf-geometriya.pdf"
+               },
+               {
+                   "title":  "Informatika",
+                   "file":  "pdf/10/10-sinf-informatika.pdf"
+               },
+               {
+                   "title":  "Ingliz tili",
+                   "file":  "pdf/10/10-sinf-ingliz-tili.pdf"
+               },
+               {
+                   "title":  "Jahon tarixi",
+                   "file":  "pdf/10/10-sinf-jahon-tarixi.pdf"
+               },
+               {
+                   "title":  "Manaviyat asoslari",
+                   "file":  "pdf/10/10-sinf-manaviyat-asoslari.pdf"
+               },
+               {
+                   "title":  "Matematika",
+                   "file":  "pdf/10/10-sinf-matematika.pdf"
+               },
+               {
+                   "title":  "Ona tili",
+                   "file":  "pdf/10/10-sinf-ona-tili.pdf"
+               },
+               {
+                   "title":  "Organik kimyo",
+                   "file":  "pdf/10/10-sinf-organik-kimyo.pdf"
+               },
+               {
+                   "title":  "Ozbekiston tarixi",
+                   "file":  "pdf/10/10-sinf-ozbekiston-tarixi.pdf"
+               },
+               {
+                   "title":  "Rus tili",
+                   "file":  "pdf/10/10-sinf-rus-tili.pdf"
+               }
+           ],
+    "11":  [
+               {
+                   "title":  "10 sinf adabiyot 2 qism",
+                   "file":  "pdf/11/10-sinf-adabiyot-2-qism.pdf"
+               },
+               {
+                   "title":  "Adabiyot",
+                   "file":  "pdf/11/11-sinf-adabiyot.pdf"
+               },
+               {
+                   "title":  "Astronomiya",
+                   "file":  "pdf/11/11-sinf-astronomiya.pdf"
+               },
+               {
+                   "title":  "Biologiya",
+                   "file":  "pdf/11/11-sinf-biologiya.pdf"
+               },
+               {
+                   "title":  "Chaquvga qadar boshlangich tayyorgarlik",
+                   "file":  "pdf/11/11-sinf-chaquvga-qadar-boshlangich-tayyorgarlik.pdf"
+               },
+               {
+                   "title":  "Davlat va huquq",
+                   "file":  "pdf/11/11-sinf-davlat-va-huquq.pdf"
+               },
+               {
+                   "title":  "Dunyo dinlari tarixi",
+                   "file":  "pdf/11/11-sinf-dunyo-dinlari-tarixi.pdf"
+               },
+               {
+                   "title":  "Fizika",
+                   "file":  "pdf/11/11-sinf-fizika.pdf"
+               },
+               {
+                   "title":  "Fransuz tili",
+                   "file":  "pdf/11/11-sinf-fransuz-tili.pdf"
+               },
+               {
+                   "title":  "Informatika",
+                   "file":  "pdf/11/11-sinf-informatika.pdf"
+               },
+               {
+                   "title":  "Jahon tarixi",
+                   "file":  "pdf/11/11-sinf-jahon-tarixi.pdf"
+               },
+               {
+                   "title":  "Manaviyat asoslari",
+                   "file":  "pdf/11/11-sinf-manaviyat-asoslari.pdf"
+               },
+               {
+                   "title":  "Matematika 1 qism",
+                   "file":  "pdf/11/11-sinf-matematika-1-qism.pdf"
+               },
+               {
+                   "title":  "Matematika 2 qism",
+                   "file":  "pdf/11/11-sinf-matematika-2-qism.pdf"
+               },
+               {
+                   "title":  "Nemis tili",
+                   "file":  "pdf/11/11-sinf-nemis-tili.pdf"
+               },
+               {
+                   "title":  "Ona tili 1 qism",
+                   "file":  "pdf/11/11-sinf-ona-tili-1-qism.pdf"
+               },
+               {
+                   "title":  "Ona tili 2 qism",
+                   "file":  "pdf/11/11-sinf-ona-tili-2-qism.pdf"
+               },
+               {
+                   "title":  "Ozbekiston tarixi",
+                   "file":  "pdf/11/11-sinf-ozbekiston-tarixi.pdf"
+               },
+               {
+                   "title":  "Rus tili",
+                   "file":  "pdf/11/11-sinf-rus-tili.pdf"
+               },
+               {
+                   "title":  "Tadbirkorlik",
+                   "file":  "pdf/11/11-sinf-tadbirkorlik.pdf"
+               },
+               {
+                   "title":  "Umumiy kimyo",
+                   "file":  "pdf/11/11-sinf-umumiy-kimyo.pdf"
+               }
+           ]
+}

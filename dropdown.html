@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        } .container{
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: antiquewhite;
+        } .dropdown{
+            position: relative;
+            width: 200px;
+            text-align: center;
+            background: white;
+            border: 1px solid gray;
+            border-radius: 5px;
+            box-shadow: 0 2px 3px black;
+            cursor: pointer;
+           
+        } .dropdown-el{
+            padding: 20px 16px;
+        } .dropdown-menu{
+            background: darkorchid;
+            color: #fff;
+            list-style: none;
+            position: absolute;
+            width: 100%;
+            display: none;
+            border-radius: 5px;
+        } .dropdown-menu li {
+            border-top: 1px solid rgb(83, 80, 80);
+            padding: 7px;
+            
+        } .dropdown-menu li a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 8px 16px;
+
+        } .dropdown-menu li:hover{
+            background: rgb(112, 15, 127);
+        } .dropdown:hover .dropdown-menu{
+            display: block;
+        } .div{
+            
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dropdown">
+            <div class="dropdown-el">
+            Drwopdown
+            </div> 
+            <ul class="dropdown-menu">
+                <li>About</li>
+                <li>Service</li>
+                <li>Contact</li>
+            </ul>
+        </div>
+    </div>
+
+
+    
+        <h1>CSs Animation</h1>
+       <div> 
+    </div>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+
+        .container {
+            width: 1200px;
+
+            display: inline-block;
+            margin-left: 110px;
+
+            padding-left: 20px;
+            border-bottom-left-radius: 19px;
+            border-bottom-right-radius: 19px;
+        }
+
+        .delzy h3 {
+            padding: 23px;
+            font-family: sans-serif;
+        }
+
+        .duba h2 {
+            width: 50px;
+            height: 50px;
+            font-weight: bold;
+            background-color: #FF8A00;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: -55px;
+            margin-top: 40px;
+        }
+
+        .words h4 {
+            display: inline-block;
+            margin-left: 29px;
+            font-weight: lighter;
+        }
+
+        .logs h4 {
+            background-color: #3FA72F;
+            width: 95px;
+            border-radius: 20px;
+            text-align: center;
+            padding: 12px;
+            color: white;
+            display: inline-block;
+        }
+
+        .logs img {
+            width: 30px;
+            margin-right: 20px;
+
+
+        }
+
+        .logs {
+            display: inline-block;
+            font-family: sans-serif;
+
+        }
+
+        .words {
+            display: inline-block;
+            font-family: sans-serif;
+            margin-right: 140px;
+            margin-left: 40px;
+        }
+
+        .delzy {
+            display: inline-block;
+            margin-right: 40px;
+            margin-left: 50px;
+
+        }
+
+        .box {
+            width: 434px;
+            text-align: start;
+            margin: -460px;
+
+            margin-left: 690px;
+
+        }
+
+        .box h1 {
+            font-size: 60px;
+        }
+
+        .box p {
+            font-size: large;
+            line-height: 30px;
+            margin-top: 30px;
+            font-family: sans-serif;
+            color: #5C4529;
+            width: 320px;
+        }
+
+        .roblox img {
+            margin-top: 30px;
+            margin-left: 29px;
+            width: 450px;
+        }
+
+        .roblox {
+            background-color: rgb(203, 202, 202);
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            margin-top: 180px;
+
+        }
+
+        .egg p {
+            text-align: start;
+            width: 380px;
+            font-family: sans-serif;
+            font-size: large;
+            line-height: 30px;
+            margin-top: 120px;
+            color: #5C4529;
+        }
+
+        .egg img {
+            width: 450px;
+            background-color: gray;
+            background-color: gray;
+
+            border-radius: 50%;
+        }
+
+        .egg {
+            margin-left: 40px;
+            margin-top: 680px;
+            display: flex;
+            gap: 240px;
+        }
+
+        .boy h1 {
+            font-size: 70px;
+        }
+
+        .boy h3 {
+            font-size: 40px;
+            line-height: 97px;
+        }
+
+        .boy {
+            margin: 60px;
+            margin-top: 250px;
+            display: flex;
+            gap: 80px;
+        }
+
+        .olov h1 {
+            color: #311F09;
+        }
+
+        .olov p {
+            font-size: 40px;
+            margin-top: 20px;
+            color: #5C4529;
+        }
+
+        .olov h2 {
+            font-size: 40px;
+            margin-left: 390px;
+            color: rgb(190, 190, 128);
+        }
+
+        .olov h4 {
+            font-size: 30px;
+            margin-top: 90px;
+            color: rgb(190, 190, 128);
+        }
+
+        .footer {
+            background-color: #3a2205;
+            color: #fff;
+            padding: 60px 80px 30px;
+            display: flex;
+            height: 420px;
+            gap10px
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .footer-col {
+            flex: 1 1 220px;
+        }
+
+        .footer-about p {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            text-align: start;
+            width: 220px;
+        }
+
+        .logo-icon {
+            background-color: orange;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo span {
+            font-weight: 600;
+            color: orange;
+        }
+
+        .footer-col h4 {
+            color: orange;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin: 8px 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: orange;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            background-color: #fff;
+            color: #3a2205;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: orange;
+            color: #fff;
+        }
+
+        
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+
+            .footer-col {
+                flex: 1 1 100%;
+            }
+        }
+
+        .class {
+            display: flex;
+            gap: 57px;
+            margin-top: 50px;
+            margin-right: 60px;
+            font-size: 20px;
+            line-height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="duba">
+            <h2>D</h2>
+        </div>
+        <div class="delzy">
+
+            <h3>Deizi <span style="color: #FF8A00;">liso</span> </h3>
+        </div>
+        <div class="words">
+            <h4 style="color: #FF8A00;">Home</h4>
+            <a href="menu.html"><h4>Menu</h4></a>
+           <a href="menyu.html"> <h4>About us</h4></a>
+            <a href="#"><h4>Order online</h4></a>
+            <h4>Reservaton</h4>
+            <a href="contact.html"></a><h4>Contact us</h4>
+        </div>
+        <div class="logs">
+            <img src="https://media.istockphoto.com/id/1201806395/vector/shopping-cart-line-icon-black-editable-stroke-trolley-basket-business-concept-shopping-cart.jpg?s=612x612&w=is&k=20&c=PrgAcrEjAEB7smXttxN_XlLtKiLlCxk5ho2Gb13MOWM="
+                alt="boxx">
+            <h4>
+                Login
+            </h4>
+        </div>
+
+        <div class="roblox">
+            <img src="./cook.png" alt="">
+        </div>
+        <div class="box">
+            <h1><span style="color: #FF8A00;">Our</span></h1>
+            <h1>Restuarant</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+                ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+        </div>
+        <div class="egg">
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam
+                rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt
+                explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+            <img src="./unsplash_5dsZnCVDHd0.png" alt="">
+        </div>
+        <div class="boy">
+            <div class="suv">
+                <img src="./staff.png" alt="">
+            </div>
+            <div class="olov">
+                <h1><span style="color: #FF8A00;">Ovwner</span>&</h1>
+                <h1>Executive Chef</h1>
+                <h3>Ismail Muziku</h3>
+                <h4>"</h4>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.</p>
+                <h2>,,</h2>
+            </div>
+        </div>
+        <footer class="footer">
+
+            <div class="footer-col footer-about">
+                <div class="logo">
+                    <div class="logo-icon">D</div>
+                    <span style="color: aliceblue;">Delizi <span style="color: #FF8A00;"> oso</span>
+                </div>
+                <p>Viverra gravida morbi egestas facilisis tortor netus non duis tempor.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i> <img src="" alt=""></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="class">
+                <div class="footer-col">
+                    <h4>Page</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Menu</a></li>
+                        <li><a href="#">Order online</a></li>
+                        <li><a href="#">Catering</a></li>
+                        <li><a href="#">Reservation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Testimonial</a></li>
+                        <li><a href="#">Event</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get in touch</h4>
+                    <p>3247 Johnson Ave, Bronx, NY<br>10463, Amerika Serikat</p>
+                    <p>delizioso@gmail.com</p>
+                    <p>+123 4567 8901</p>
+                </div>
+            </div>
+    </div> 
+
+   
+    </footer>
+</body>
+
+</html>

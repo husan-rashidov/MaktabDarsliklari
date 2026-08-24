@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Qo‘shimcha kitoblar — lug‘atlar, atlaslar, test to‘plamlari va badiiy adabiyot.">
+    <title>Qo‘shimcha kitoblar — Maktab Darsliklari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+         :root {
+            --blue: #2865ff;
+            --blue-dark: #1a47c4;
+            --blue-deep: #0c1e4e;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --bg: #e9eefb;
+            --surface: #ffffff;
+            --line: #e6ebf5;
+            --gold: #f5b301;
+            --radius: 18px;
+            --shadow-sm: 0 4px 14px rgba(15, 23, 42, .06);
+            --shadow-md: 0 14px 40px rgba(40, 101, 255, .14);
+            --shadow-lg: 0 30px 70px rgba(12, 30, 78, .18);
+            --container: 1180px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Manrope', system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 700; font-size: 1rem;
+            padding: 14px 28px; border-radius: 999px;
+            border: none; cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+        .btn-primary { background: var(--blue); color: #fff; box-shadow: var(--shadow-md); }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--blue-dark); box-shadow: 0 20px 45px rgba(40,101,255,.32); }
+        .btn-soft { background: #eef3ff; color: var(--blue); }
+        .btn-soft:hover { background: #dfe8ff; transform: translateY(-2px); }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand .logo {
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--blue), #5b8bff);
+            color: #fff; font-size: 20px;
+            border-radius: 13px; box-shadow: var(--shadow-md);
+        }
+        .brand b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.3px; }
+        .brand .brand-sub { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; letter-spacing: .2px; }
+
+        /* Language switch */
+        .lang-switch { display: flex; gap: 4px; background: #eef3ff; padding: 4px; border-radius: 999px; }
+        .lang-switch button {
+            border: none; background: transparent; cursor: pointer;
+            font-family: inherit; font-weight: 700; font-size: .85rem;
+            color: var(--muted); padding: 7px 14px; border-radius: 999px;
+            transition: background .2s, color .2s;
+        }
+        .lang-switch button.active { background: var(--blue); color: #fff; box-shadow: var(--shadow-md); }
+
+        /* ===== HERO ===== */
+        .hero { padding: 60px 0 10px; text-align: center; }
+        .hero .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #d99a02; background: #fff7e6;
+            font-weight: 700; font-size: .8rem; letter-spacing: .3px;
+            padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+        }
+        .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -1px; }
+        .hero p { color: var(--muted); font-weight: 500; margin-top: 10px; font-size: 1.05rem; }
+
+        /* ===== GURUHLAR ===== */
+        .groups-head { display: flex; justify-content: flex-end; padding-top: 34px; }
+        .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; padding: 18px 0 70px; }
+        .group-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 34px 30px;
+            cursor: pointer; text-align: left;
+            font-family: inherit;
+            display: flex; align-items: center; gap: 22px;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        .group-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+        .group-card .ic {
+            width: 68px; height: 68px; flex: none;
+            display: grid; place-items: center;
+            border-radius: 20px; color: #fff; font-size: 1.8rem;
+            box-shadow: var(--shadow-md);
+        }
+        .group-card h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.4px; }
+        .group-card p { color: var(--muted); font-size: .92rem; font-weight: 500; }
+        .group-card .count {
+            display: inline-block; margin-top: 6px;
+            background: #eef3ff; color: var(--blue);
+            font-size: .78rem; font-weight: 700;
+            padding: 4px 12px; border-radius: 999px;
+        }
+        .group-card .go { margin-left: auto; color: var(--muted); font-size: 1.1rem; transition: transform .25s ease, color .25s ease; }
+        .group-card:hover .go { transform: translateX(5px); color: var(--blue); }
+        @media (max-width: 780px) { .groups { grid-template-columns: 1fr; } }
+
+        /* ===== BOOKS ===== */
+        .books { padding: 40px 0 70px; }
+        .books-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 34px; flex-wrap: wrap; }
+        .books-head h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.5px; }
+        .back-btn { background: none; border: none; cursor: pointer; font-family: inherit; font-weight: 700; color: var(--blue); display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; text-decoration: none; }
+        .back-btn:hover { text-decoration: underline; }
+
+        .books-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+        .book-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            width: 100%; max-width: 360px; justify-self: center;
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+        .book-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+
+        .book-cover {
+            position: relative; aspect-ratio: 4 / 3; max-height: 240px;
+            background: linear-gradient(135deg, #eef3ff, #dbe6ff);
+            display: grid; place-items: center; overflow: hidden;
+        }
+        .cover-icon {
+            width: 100%; height: 100%;
+            display: grid; place-items: center; align-content: center; gap: 10px;
+            color: #fff; text-align: center; padding: 16px;
+            transition: transform .4s ease;
+        }
+        .cover-icon i { font-size: 3.2rem; filter: drop-shadow(0 6px 14px rgba(0,0,0,.25)); }
+        .cover-icon span { font-size: 1rem; font-weight: 800; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0,0,0,.2); }
+        .book-card:hover .cover-icon { transform: scale(1.05); }
+        .cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+        .book-card:hover .cover-img { transform: scale(1.06); }
+        .book-badge {
+            position: absolute; top: 12px; left: 12px; z-index: 2;
+            background: var(--gold); color: var(--ink);
+            font-size: .72rem; font-weight: 800; padding: 5px 12px;
+            border-radius: 999px; letter-spacing: .4px;
+        }
+
+        .book-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+        .book-body h3 { font-size: 1.12rem; font-weight: 800; letter-spacing: -.3px; }
+        .book-body p { color: var(--muted); font-size: .92rem; font-weight: 500; }
+        .book-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .book-actions .btn { flex: 1; justify-content: center; padding: 11px 16px; font-size: .9rem; }
+
+        /* ===== BO'SH HOLAT ===== */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: var(--surface);
+            border: 1.5px dashed #cfd9ee;
+            border-radius: var(--radius);
+            padding: 64px 30px; text-align: center;
+        }
+        .empty-state .ic {
+            width: 78px; height: 78px; margin: 0 auto 20px;
+            display: grid; place-items: center;
+            background: #fff7e6; color: #d99a02; font-size: 2rem;
+            border-radius: 22px;
+        }
+        .empty-state h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.4px; margin-bottom: 8px; }
+        .empty-state p { color: var(--muted); font-weight: 500; max-width: 460px; margin: 0 auto 24px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 980px) { .books-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) {
+            .books-grid { grid-template-columns: 1fr; }
+            .brand .brand-sub { display: none; }
+            .nav { height: 66px; }
+        }
+
+        /* ===== PDF READER ===== */
+        .reader { position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column; background: #525659; }
+        .reader.open { display: flex; }
+        .reader-bar {
+            display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+            padding: 10px 14px; background: #eef3ff; color: var(--ink);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 2px 14px rgba(15,23,42,.08);
+        }
+        .reader-bar .title { font-weight: 700; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38%; }
+        .rbtn {
+            background: rgba(15,23,42,.06); color: var(--ink); border: none; cursor: pointer;
+            font-family: inherit; font-weight: 700; font-size: .95rem;
+            min-width: 38px; height: 38px; padding: 0 10px;
+            border-radius: 10px; display: inline-grid; place-items: center;
+            transition: background .2s, transform .15s; text-decoration: none;
+        }
+        .rbtn:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+        .zoom-val, .page-val { min-width: 50px; text-align: center; font-weight: 700; font-size: .82rem; color: var(--muted); }
+        .page-input { width: 48px; text-align: center; border: none; border-radius: 8px; padding: 7px 4px; font-family: inherit; font-weight: 700; }
+        .reader-stage {
+            flex: 1; overflow: auto; padding: 24px 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 18px;
+        }
+        .pdf-page { background: #fff; box-shadow: 0 6px 26px rgba(0,0,0,.45); width: 100%; }
+        .pdf-page canvas { display: block; width: 100%; height: auto; }
+        .reader-loading { color: #fff; padding: 50px; font-weight: 600; text-align: center; }
+        .reader-exit {
+            position: absolute; bottom: 24px; right: 24px; z-index: 10;
+            width: 56px; height: 56px; border-radius: 50%;
+            border: none; cursor: pointer;
+            background: var(--blue); color: #fff; font-size: 1.25rem;
+            box-shadow: 0 10px 30px rgba(40,101,255,.45);
+            display: grid; place-items: center;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+        .reader-exit:hover { transform: translateY(-3px) scale(1.05); background: var(--blue-dark); box-shadow: 0 16px 40px rgba(40,101,255,.55); }
+
+        .reader.theme-night { background: #0b0f1a; }
+        .reader.theme-night .pdf-page { box-shadow: 0 6px 26px rgba(0,0,0,.7); }
+        .reader.theme-night .pdf-page canvas { filter: invert(1) hue-rotate(180deg); }
+        .reader.theme-sepia { background: #5c4a30; }
+        .reader.theme-sepia .pdf-page canvas { filter: sepia(.45) brightness(.96); }
+
+        @media (max-width: 700px) {
+            .reader-bar .title { display: none; }
+            .reader-bar { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <nav class="nav container">
+            <a href="./index.html" class="brand" data-aos="fade-right" data-aos-delay="100">
+                <span class="logo"><i class="fa-solid fa-book-open"></i></span>
+                <span>
+                    <b data-i18n="brand">Maktab Darsliklari</b>
+                    <span class="brand-sub" data-i18n="brandSub">Bilim — bir bosishda</span>
+                </span>
+            </a>
+            <div class="lang-switch" data-aos="fade-left" data-aos-delay="200">
+                <button data-lang="uz" class="active">UZ</button>
+                <button data-lang="ru">RU</button>
+                <button data-lang="en">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <span class="eyebrow" data-aos="fade-up"><i class="fa-solid fa-book-bookmark"></i> <span data-i18n="eyebrow">Kutubxona</span></span>
+            <h1 data-i18n="heroTitle" data-aos="fade-up">Qo‘shimcha kitoblar</h1>
+            <p data-i18n="heroSub" data-aos="fade-up" data-aos-delay="80">Darsliklardan tashqari — fanlar bo‘yicha qo‘shimcha to‘plamlar</p>
+        </div>
+    </section>
+
+    <!-- ===== GURUHLAR ===== -->
+    <section id="groupsSection">
+        <div class="container">
+            <div class="groups-head">
+                <a class="back-btn" href="./index.html"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Asosiy sahifaga qaytish</span></a>
+            </div>
+            <div class="groups" id="groupsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKS ===== -->
+    <section class="books" id="booksSection" style="display:none">
+        <div class="container">
+            <div class="books-head">
+                <h2 id="booksTitle"></h2>
+                <button class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="backGroups">Guruhlarga qaytish</span></button>
+            </div>
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== PDF READER OVERLAY ===== -->
+    <div class="reader" id="reader">
+        <div class="reader-bar">
+            <span class="title" id="readerTitle"></span>
+            <button class="rbtn" id="rPrev" title="Oldingi sahifa">&lsaquo;</button>
+            <input class="page-input" id="rPageInput" type="number" min="1" value="1">
+            <span class="page-val">/ <span id="rPageTotal">0</span></span>
+            <button class="rbtn" id="rNext" title="Keyingi sahifa">&rsaquo;</button>
+            <button class="rbtn" id="rZoomOut" title="Kichiklashtirish">&minus;</button>
+            <span class="zoom-val" id="rZoomVal">100%</span>
+            <button class="rbtn" id="rZoomIn" title="Kattalashtirish">+</button>
+            <button class="rbtn" id="rTheme" title="Kun / Sepiya / Tun"><i class="fa-solid fa-circle-half-stroke"></i></button>
+            <button class="rbtn" id="rFull" title="To'liq ekran"><i class="fa-solid fa-expand"></i></button>
+            <a class="rbtn" id="rDownload" title="Yuklash" download><i class="fa-solid fa-download"></i></a>
+            <button class="rbtn" id="rClose" title="Yopish"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="reader-stage" id="readerStage"></div>
+        <button class="reader-exit" id="readerExit" title="Chiqish"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+    /* ========= INTERFEYS TARJIMALARI ========= */
+    const I18N = {
+        uz: {
+            brand: "Maktab Darsliklari", brandSub: "Bilim — bir bosishda",
+            eyebrow: "Kutubxona",
+            heroTitle: "Qo‘shimcha kitoblar",
+            heroSub: "Darsliklardan tashqari — fanlar bo‘yicha qo‘shimcha to‘plamlar",
+            back: "Asosiy sahifaga qaytish", backGroups: "Guruhlarga qaytish",
+            open: "Ochish", download: "Yuklash",
+            booksCount: (n) => n + " ta kitob",
+            emptyGroup: "Tez orada",
+            gradeLabel: (n) => n + "-sinf",
+            collection: "To‘plam",
+            emptyTitle: "Kitoblar hali qo‘shilmagan",
+            emptyText: "Bu guruh tayyor — kitoblarni books.json faylidagi ro‘yxatga qo‘shsangiz, ular shu yerda avtomatik chiqadi.",
+            emptyBtn: "Guruhlarga qaytish"
+        },
+        ru: {
+            brand: "Школьные учебники", brandSub: "Знания — в один клик",
+            eyebrow: "Библиотека",
+            heroTitle: "Дополнительные книги",
+            heroSub: "Помимо учебников — дополнительные сборники по предметам",
+            back: "На главную", backGroups: "Назад к группам",
+            open: "Открыть", download: "Скачать",
+            booksCount: (n) => n + " книг",
+            emptyGroup: "Скоро",
+            gradeLabel: (n) => n + " класс",
+            collection: "Сборник",
+            emptyTitle: "Книги ещё не добавлены",
+            emptyText: "Группа готова — добавьте книги в список в файле books.json, и они появятся здесь автоматически.",
+            emptyBtn: "Назад к группам"
+        },
+        en: {
+            brand: "School Textbooks", brandSub: "Knowledge — in one click",
+            eyebrow: "Library",
+            heroTitle: "Additional books",
+            heroSub: "Beyond textbooks — extra collections by subject",
+            back: "Back to home", backGroups: "Back to groups",
+            open: "Open", download: "Download",
+            booksCount: (n) => n + " books",
+            emptyGroup: "Coming soon",
+            gradeLabel: (n) => "Grade " + n,
+            collection: "Collection",
+            emptyTitle: "No books added yet",
+            emptyText: "This group is ready — add books to the list in books.json and they will appear here automatically.",
+            emptyBtn: "Back to groups"
+        }
+    };
+
+    /* ========= GURUHLAR ========= */
+    /* English — papkadagi "GRADE 1 SB.pdf" … "GRADE 11 SB.pdf" fayllari (1-11 sinf).
+       Matematika — hozircha bo'sh; PDF qo'shilganda quyidagi books ro'yxatini to'ldiring:
+           { grade: 1, file: "MATEM 1.pdf" }                                        */
+    const GROUPS = {
+        english: {
+            title: "English",
+            sub: { uz: "Student’s Book — 1-11 sinf", ru: "Student’s Book — 1-11 класс", en: "Student’s Book — grades 1-11" },
+            icon: "fa-solid fa-language",
+            grad: "linear-gradient(135deg,#dc2626,#f87171)",
+            books: [
+                ...Array.from({ length: 11 }, (_, i) => ({ grade: i + 1, file: `GRADE ${i + 1} SB.pdf`, img: "prepare.jpg" })),
+                {
+                    title: "Multilevel Reading",
+                    file: "MULTILEVEL READING.pdf",
+                    img: "multilevel_reading.webp",
+                    note: { uz: "O‘qish bo‘limi", ru: "Раздел чтения", en: "Reading section" },
+                    badge: "Multilevel"
+                },
+                {
+                    title: "Multilevel Listening",
+                    file: "MULTILEVEL LISTENING_Optimized (1).pdf",
+                    img: "Multilevel_Listening.jpg",
+                    note: { uz: "Tinglash bo‘limi", ru: "Раздел аудирования", en: "Listening section" },
+                    badge: "Multilevel"
+                },
+                {
+                    title: "Multilevel Master — Foundation",
+                    file: "Multilevel_Master_Foundation.pdf",
+                    img: "multlevel_foundation.jfif",
+                    note: { uz: "Boshlang‘ich daraja", ru: "Начальный уровень", en: "Foundation level" },
+                    badge: "Multilevel"
+                },
+                /* 4000 Essential English Words — 1-4 qismlar (muqovalar turli formatda) */
+                ...["essential 1.jfif", "essential 2.png", "essential 3.png", "essential 4.png"].map((img, i) => ({
+                    title: `4000 Essential English Words ${i + 1}`,
+                    file: `4000 Essential English Words  ${i + 1}.pdf`,
+                    img,
+                    note: { uz: "So‘z boyligi kitobi", ru: "Книга по лексике", en: "Vocabulary book" },
+                    badge: `Book ${i + 1}`
+                })),
+                {
+                    title: "Ingliz tili grammatikasi",
+                    file: "ingiliz tili gramatikasi.pdf",
+                    img: "ingliz tili gramatikasi.webp",
+                    note: { uz: "Grammatika qo‘llanmasi", ru: "Пособие по грамматике", en: "Grammar guide" },
+                    badge: "Grammar"
+                },
+                {
+                    title: "Grammar in Use",
+                    file: "grammar in use.pdf",
+                    img: "grammar in use.webp",
+                    note: { uz: "Grammatika amaliyoti", ru: "Практика грамматики", en: "Grammar practice" },
+                    badge: "Grammar"
+                }
+            ]
+        },
+        matematika: {
+            title: "Matematika",
+            sub: { uz: "Qo‘shimcha to‘plamlar", ru: "Дополнительные сборники", en: "Extra collections" },
+            icon: "fa-solid fa-calculator",
+            grad: "linear-gradient(135deg,#f59e0b,#fbbf24)",
+            books: [
+                {
+                    title: "Oq to‘plam",
+                    file: "Oq to'plam.pdf",
+                    img: "tematika.webp",
+                    note: { uz: "Masalalar to‘plami", ru: "Сборник задач", en: "Problem collection" }
+                },
+                {
+                    title: "Stereometriya namuna",
+                    file: "Stereometriya_namuna.pdf",
+                    img: "steriometriya.jpg",
+                    note: { uz: "Namunaviy masalalar", ru: "Образцовые задачи", en: "Sample problems" }
+                },
+                {
+                    title: "IDC testlar to‘plami",
+                    file: "idc test kitobi GEO.pdf",
+                    img: "idc testlar to'plami.jpg",
+                    note: { uz: "Testlar to‘plami", ru: "Сборник тестов", en: "Test collection" },
+                    badge: "IDC"
+                },
+                {
+                    title: "M. Usmonov — Matematika",
+                    file: "M.Usmonov Matematika.pdf",
+                    img: "malumotnoma.webp",
+                    note: { uz: "Ma’lumotnoma", ru: "Справочник", en: "Handbook" }
+                },
+                {
+                    title: "IDC matematika",
+                    file: "IDC Mathematica (1) .pdf",
+                    img: "Idc matimatika.jpg",
+                    note: { uz: "Matematika to‘plami", ru: "Сборник по математике", en: "Mathematics collection" },
+                    badge: "IDC"
+                }
+            ]
+        },
+        adabiyot: {
+            title: "Adabiyot",
+            sub: { uz: "Badiiy asarlar", ru: "Художественные произведения", en: "Fiction" },
+            icon: "fa-solid fa-feather-pointed",
+            grad: "linear-gradient(135deg,#8b5cf6,#a78bfa)",
+            books: [
+                { title: "O‘tgan kunlar",      file: "O'tgan kunlar.pdf",                   img: "o'tgan kunlar.png",           note: "Abdulla Qodiriy",  badge: { uz: "Roman",  ru: "Роман", en: "Novel" } },
+                { title: "Mehrobdan chayon",   file: "Abdulla_Qodiriy._Mehrobdan_chayon.pdf", img: "mexrobdan chayon asari.png", note: "Abdulla Qodiriy",  badge: { uz: "Roman",  ru: "Роман", en: "Novel" } },
+                { title: "Kecha va kunduz",    file: "Kecha va kunduz.pdf",                 img: "kecha va kunduz.png",         note: "Cho‘lpon",         badge: { uz: "Roman",  ru: "Роман", en: "Novel" } },
+                { title: "Yulduzli tunlar",    file: "yulduzli-tunlar.pdf",                 img: "Yulduzli tunlar.png",         note: "Pirimqul Qodirov", badge: { uz: "Roman",  ru: "Роман", en: "Novel" } },
+                { title: "Zarbulmasal",        file: "32-Zarbulmasal.pdf",                  img: "zarbul masal.png",            note: "Gulxaniy",         badge: { uz: "Asar",   ru: "Произведение", en: "Work" } },
+                { title: "Alpomish",           file: "Alpomish.pdf",                        img: "Alpomish-dostoni.jpg",        note: { uz: "Xalq dostoni", ru: "Народный эпос", en: "Folk epic" }, badge: { uz: "Doston", ru: "Эпос", en: "Epic" } },
+                { title: "Ufq",                file: "ufq.pdf",                             img: "UFQ.png",                     note: "Said Ahmad",              badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Sariq devni minib",  file: "sariq devni minib.pdf",               img: "sariq devni minib.png",       note: "Xudoyberdi To‘xtaboyev",  badge: { uz: "Qissa",  ru: "Повесть",  en: "Novella" } },
+                { title: "Shum bola",          file: "shum bola.pdf",                       img: "shum bola.png",               note: "G‘afur G‘ulom",           badge: { uz: "Qissa",  ru: "Повесть",  en: "Novella" } },
+                { title: "Qimorboz",           file: "Fedor Dostoyevskiy. Qimorboz (roman) (2).pdf", img: "Qimorboz.png",       note: "Fyodor Dostoyevskiy",     badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Jinoyat va jazo",    file: "Jinoyat va jazo.pdf",                 img: "jinoyat va jazo.png",         note: "Fyodor Dostoyevskiy",     badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Oq so‘yloq",         file: "Jek London. Oq so'yloq (qissa).pdf",  img: "oq soyloq.png",               note: "Jek London",              badge: { uz: "Qissa",  ru: "Повесть",  en: "Novella" } },
+                { title: "Nur borki, soya bor", file: "O'tkir Hoshimov. Nur borki, soya bor (roman).pdf", img: "Nur borki soya bor.png", note: "O‘tkir Hoshimov",       badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "O‘zbek xalq ertaklari", file: "O'zbek xalq ertaklari.pdf",         img: "o'zbek xalq ertaklari.png",   note: { uz: "Xalq ertaklari", ru: "Народные сказки", en: "Folk tales" }, badge: { uz: "Ertaklar", ru: "Сказки", en: "Tales" } },
+                { title: "Ikki eshik orasi",   file: "Otkir-Hoshimov-Ikki-eshik-orasi.pdf", img: "ikki eshik orasi.png",        note: "O‘tkir Hoshimov",         badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Oq kema",            file: "oq kema.pdf",                         img: "oq kema.png",                 note: "Chingiz Aytmatov",        badge: { uz: "Qissa",  ru: "Повесть",  en: "Novella" } },
+                { title: "Asrga tatigulik kun", file: "690553728-ASRGA-TATIGULIK.pdf",      img: "asirga tatigulik kun.png",    note: "Chingiz Aytmatov",        badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Shaytanat — 1-kitob", file: "Tohir Malik. Shaytanat (birinchi kitob).pdf", img: "shaytanat.png",      note: "Tohir Malik",             badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Shaytanat — 2-kitob", file: "Tohir Malik. Shaytanat (ikkinchi kitob).pdf", img: "shaytanat 2.png",    note: "Tohir Malik",             badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Shaytanat — 3-kitob", file: "Tohir Malik. Shaytanat (uchinchi kitob).pdf", img: "shaytanat 3.png",    note: "Tohir Malik",             badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Murdalar gapirmaydilar", file: "Tohir-Malik-Murdalar-gapirmaydilar-qissa.pdf", img: "murdalar gapirmaydilar.png", note: "Tohir Malik",  badge: { uz: "Qissa",  ru: "Повесть",  en: "Novella" } },
+                { title: "Telba",              file: "Telba.pdf",                           img: "Telba.png",                   note: "Fyodor Dostoyevskiy",     badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Chinor",             file: "A.Muxtor_Chinor.pdf",                 img: "chinor.png",                  note: "Asqad Muxtor",            badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } },
+                { title: "Dunyoning ishlari",  file: "23_ Dunyoning ishlari.pdf",           img: "Dunyoning ishlari.png",       note: "O‘tkir Hoshimov",         badge: { uz: "Qissa",  ru: "Повесть",  en: "Novella" } },
+                { title: "Otamdan qolgan dalalar", file: "Tog'ay Murod. Otamdan qolgan dalalar (roman).pdf", img: "otamdan qolgan dalalr.png", note: "Tog‘ay Murod", badge: { uz: "Roman", ru: "Роман",  en: "Novel"   } },
+                { title: "Jinlar bazmi",       file: "Abdulla Qodiriy. Jinlar bazmi (hikoyalar).pdf", img: "jinlar bazmi.png",  note: "Abdulla Qodiriy",         badge: { uz: "Hikoyalar", ru: "Рассказы", en: "Stories" } },
+                { title: "Sevgi qissalari",    file: "O'tkir Hoshimov. Sevgi qissalari.pdf", img: "sevgi qissalari.png",        note: "O‘tkir Hoshimov",         badge: { uz: "Qissalar", ru: "Повести", en: "Novellas" } },
+                { title: "Odam bo‘lish qiyin", file: "O'lmas Umarbekov. Odam bo'lish qiyin (roman).pdf", img: "odam bolish qiyin.png", note: "O‘lmas Umarbekov", badge: { uz: "Roman",  ru: "Роман",    en: "Novel"   } }
+            ]
+        },
+        ilmiy: {
+            title: "Ilmiy kitoblar",
+            sub: { uz: "Rivojlanish va biznes", ru: "Развитие и бизнес", en: "Growth & business" },
+            icon: "fa-solid fa-lightbulb",
+            grad: "linear-gradient(135deg,#0891b2,#22d3ee)",
+            books: [
+                { title: "1984",                       file: "newbook/840474139-1984-Jorj-Oruell-kitob-pdf-yuklabot.pdf", img: "newbook/1984.webp",                    note: "Jorj Oruell",        badge: { uz: "Roman",   ru: "Роман",   en: "Novel" } },
+                { title: "Atom odatlar",               file: "newbook/Atom odatlar.pdf",                                  img: "newbook/Atom odatlar.jpg", note: "Jeyms Klir",         badge: { uz: "Rivojlanish", ru: "Развитие", en: "Growth" } },
+                { title: "Boy ota, kambag‘al ota",     file: "newbook/Boy ota, kambag'al ota.pdf",                        img: "newbook/boy ota kambag'al ota.jpg",    note: "Robert Kiyosaki",    badge: { uz: "Biznes",  ru: "Бизнес",  en: "Business" } },
+                { title: "Notiqlik san’ati",           file: "newbook/Deyl Karnegi_notiqlik_sanati.pdf",                  img: "newbook/notiqlik sanati.png",          note: "Deyl Karnegi",       badge: { uz: "Mahorat", ru: "Навык",   en: "Skill" } },
+                { title: "Million dollarlik xatolar",  file: "newbook/999644817-Million-dollarlik-xatolar-1.pdf",        img: "newbook/million dollarlik xatolar.jpg", note: { uz: "Biznes saboqlari", ru: "Бизнес-уроки", en: "Business lessons" }, badge: { uz: "Biznes", ru: "Бизнес", en: "Business" } },
+                { title: "Mukammal xotira",            file: "newbook/Mukammal Xotira [@Biglibrary_uz].pdf",              img: "newbook/mukammal xotira.webp",         note: { uz: "Xotirani rivojlantirish", ru: "Развитие памяти", en: "Memory training" }, badge: { uz: "Rivojlanish", ru: "Развитие", en: "Growth" } },
+                { title: "REWORK",                     file: "newbook/REWORK [ @Biglibrary_uz ].pdf",                     img: "newbook/rework.png",                   note: { uz: "Biznesga yangi qarash", ru: "Новый взгляд на бизнес", en: "Business rethink" }, badge: { uz: "Biznes", ru: "Бизнес", en: "Business" } },
+                { title: "O‘yla va boy bo‘l",          file: "newbook/Уйла ва бой бул .pdf",                              img: "newbook/o'yla va boy bol.jpg",         note: "Napoleon Hill",      badge: { uz: "Biznes",  ru: "Бизнес",  en: "Business" } },
+                { title: "Vavilonlik eng boy odam",    file: "newbook/vavilonlik eng boy odam.pdf",                       img: "newbook/vavilonlik eng boy odam.webp", note: "Jorj Kleyson",       badge: { uz: "Biznes",  ru: "Бизнес",  en: "Business" } },
+                { title: "Savdogarlar ustozi",         file: "newbook/Xaqiqiy_Omad_Kaliti_yoxud_Savdogarlar_ustozi.pdf",  img: "newbook/savdogarlar ustozi.webp",      note: { uz: "Haqiqiy omad kaliti", ru: "Ключ к успеху", en: "Key to success" }, badge: { uz: "Biznes", ru: "Бизнес", en: "Business" } },
+                { title: "Tasodifga aldanganlar",      file: "newbook/685418270-Taleb-Nassim-Tasodifga-Aldanganlar-Tarjima.pdf", img: "newbook/TASODIFGA ALDANGANLAR.jpg", note: "Nassim Taleb",   badge: { uz: "Ilmiy",   ru: "Наука",   en: "Science" } },
+                { title: "Life Management",            file: "newbook/699015259-Kutubxona-Elektron-Life-management.pdf",  img: "newbook/time managment.webp",          note: { uz: "Vaqtni boshqarish", ru: "Тайм-менеджмент", en: "Time management" }, badge: { uz: "Rivojlanish", ru: "Развитие", en: "Growth" } },
+                { title: "Liderlar shaxsiyati",        file: "939353141-Lider-Shaxsiyati-PDF-Ag-Lider.pdf",               img: "liderlar shaxsiyati.webp",             note: { uz: "Liderlik va boshqaruv", ru: "Лидерство и управление", en: "Leadership" }, badge: { uz: "Rivojlanish", ru: "Развитие", en: "Growth" } },
+                { title: "Qoidalarsiz biznes",         file: "768518507-Qoidalarsiz-biznes.pdf",                          img: "qoidalarsiz biznes.png",               note: { uz: "Biznesga yangicha yondashuv", ru: "Новый подход к бизнесу", en: "A new take on business" }, badge: { uz: "Biznes", ru: "Бизнес", en: "Business" } }
+            ]
+        },
+        kimyo: {
+            title: "Kimyo",
+            sub: { uz: "Testlar va to‘plamlar", ru: "Тесты и сборники", en: "Tests and collections" },
+            icon: "fa-solid fa-flask",
+            grad: "linear-gradient(135deg,#db2777,#f472b6)",
+            books: [
+                {
+                    title: "Kimyo testlar to‘plami",
+                    file: "Kimyo_2025_Testlar_to'plami_I_qism_Ma'ruf_Tongotarov_namuna.pdf",
+                    img: "Kimyo testlar to'plami.webp",
+                    note: { uz: "I qism — Ma’ruf Tongotarov", ru: "I часть — Маруф Тонготаров", en: "Part I — Ma’ruf Tongotarov" },
+                    badge: { uz: "Testlar", ru: "Тесты", en: "Tests" }
+                }
+            ]
+        }
+    };
+
+    /* Mahalliy fayl topilmasa, reader avtomatik namunaga qaytadi */
+    const SAMPLE_PDF = "https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf";
+
+    /* ========= HOLAT ========= */
+    let lang = localStorage.getItem("lang") || "uz";
+    let currentGroup = null;
+
+    const $groupsSection = document.getElementById("groupsSection");
+    const $groupsGrid = document.getElementById("groupsGrid");
+    const $booksSection = document.getElementById("booksSection");
+    const $booksGrid = document.getElementById("booksGrid");
+    const $booksTitle = document.getElementById("booksTitle");
+
+    /* Matn oddiy satr ham, {uz,ru,en} tarjima ham bo'lishi mumkin */
+    const pick = (v, fallback) => v == null ? fallback : (typeof v === "string" ? v : v[lang]);
+
+    /* Muqova rasmi yuklanmasa — ikonkali muqovaga qaytaradi */
+    function imgFallback(img) {
+        const d = document.createElement("div");
+        d.className = "cover-icon";
+        d.style.background = img.dataset.grad;
+        d.innerHTML = '<i class="' + img.dataset.icon + '"></i><span>' + img.dataset.title + '</span>';
+        img.replaceWith(d);
+    }
+    window.imgFallback = imgFallback;
+
+    /* ===== Guruh kartalarini chizish ===== */
+    function renderGroups() {
+        const t = I18N[lang];
+        $groupsGrid.innerHTML = "";
+        Object.entries(GROUPS).forEach(([key, g], i) => {
+            const btn = document.createElement("button");
+            btn.className = "group-card";
+            btn.setAttribute("data-aos", "fade-up");
+            btn.setAttribute("data-aos-delay", i * 100);
+            btn.innerHTML = `
+                <span class="ic" style="background:${g.grad}"><i class="${g.icon}"></i></span>
+                <span>
+                    <h3>${g.title}</h3>
+                    <p>${g.sub[lang]}</p>
+                    <span class="count">${g.books.length ? t.booksCount(g.books.length) : t.emptyGroup}</span>
+                </span>
+                <i class="fa-solid fa-arrow-right go"></i>`;
+            btn.onclick = () => selectGroup(key);
+            $groupsGrid.appendChild(btn);
+        });
+    }
+
+    /* ===== Tanlangan guruh kitoblarini chizish ===== */
+    function renderBooks() {
+        if (!currentGroup) { $booksSection.style.display = "none"; return; }
+        const t = I18N[lang];
+        const g = GROUPS[currentGroup];
+        $booksTitle.textContent = g.title;
+        $booksGrid.innerHTML = "";
+        $booksSection.style.display = "block";
+
+        if (!g.books.length) {
+            $booksGrid.innerHTML = `
+                <div class="empty-state">
+                    <div class="ic"><i class="${g.icon}"></i></div>
+                    <h3>${t.emptyTitle}</h3>
+                    <p>${t.emptyText}</p>
+                    <button class="btn btn-primary" onclick="backToGroups()"><i class="fa-solid fa-arrow-left"></i> ${t.emptyBtn}</button>
+                </div>`;
+            return;
+        }
+
+        g.books.forEach((b, i) => {
+            /* Fayl nomlarida bo'sh joy va apostrof bor ("Oq to'plam.pdf") — URL uchun kodlaymiz.
+               Har bir yo'l bo'lagini alohida kodlaymiz, "/" saqlanadi (masalan "newbook/kitob.pdf") */
+            const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+            const pdf = "./" + enc(b.file);
+            const title = b.title || `${g.title} — ${t.gradeLabel(b.grade)}`;
+            /* Kitob sinfga bog'liq bo'lsa — sinf yorlig'i, aks holda o'z yorlig'i yoki "To'plam" */
+            const badge = pick(b.badge, b.grade ? t.gradeLabel(b.grade) : t.collection);
+            const note = pick(b.note, g.sub[lang]);
+            const titleAttr = title.replace(/"/g, "&quot;");
+            /* Muqova rasmi bo'lsa — rasm, yuklanmasa ikonkaga qaytadi */
+            const cover = b.img
+                ? `<img class="cover-img" src="./${enc(b.img)}" alt="${titleAttr}" loading="lazy"
+                        data-grad="${g.grad}" data-icon="${g.icon}" data-title="${titleAttr}" onerror="imgFallback(this)">`
+                : `<div class="cover-icon" style="background:${g.grad}"><i class="${g.icon}"></i><span>${title}</span></div>`;
+            const card = document.createElement("article");
+            card.className = "book-card";
+            card.setAttribute("data-aos", "fade-up");
+            card.setAttribute("data-aos-delay", (i % 3) * 100);
+            card.innerHTML = `
+                <div class="book-cover">
+                    <span class="book-badge">${badge}</span>
+                    ${cover}
+                </div>
+                <div class="book-body">
+                    <h3>${title}</h3>
+                    <p>${note}</p>
+                    <div class="book-actions">
+                        <button class="btn btn-primary open-book" data-pdf="${pdf}" data-title="${titleAttr}"><i class="fa-solid fa-book-open"></i> ${t.open}</button>
+                        <a href="${pdf}" download class="btn btn-soft"><i class="fa-solid fa-download"></i> ${t.download}</a>
+                    </div>
+                </div>`;
+            $booksGrid.appendChild(card);
+        });
+
+        AOS.refreshHard();
+    }
+
+    /* ===== Hodisalar ===== */
+    /* push=true bo'lsa brauzer tarixiga qadam qo'shamiz — "ortga" tugmasi
+       to'g'ridan-to'g'ri index.html ga emas, avval guruhlar ro'yxatiga qaytadi */
+    function selectGroup(key, push = true) {
+        currentGroup = key;
+        $groupsSection.style.display = "none";
+        renderBooks();
+        if (push) history.pushState({ guruh: key }, "", "?guruh=" + encodeURIComponent(key));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* Faqat ko'rinishni almashtiradi — tarixga tegmaydi */
+    function showGroups() {
+        currentGroup = null;
+        $booksSection.style.display = "none";
+        $groupsSection.style.display = "block";
+        renderGroups();
+        AOS.refreshHard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToGroups() {
+        /* Guruh shu sahifada tanlangan bo'lsa — bir qadam ortga */
+        if (history.state && history.state.guruh) { history.back(); return; }
+        /* ?guruh=... bilan to'g'ridan-to'g'ri kelingan bo'lsa — URL ni tozalaymiz */
+        showGroups();
+        history.replaceState(null, "", location.pathname);
+    }
+    window.backToGroups = backToGroups;
+
+    document.getElementById("backBtn").onclick = backToGroups;
+
+    /* Brauzerning "ortga"/"oldinga" tugmalari */
+    window.addEventListener("popstate", e => {
+        const key = e.state && e.state.guruh;
+        if (key && GROUPS[key]) selectGroup(key, false);
+        else showGroups();
+    });
+
+    /* ===== Statik interfeys matnlari ===== */
+    function applyStaticI18n() {
+        const t = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (typeof t[key] === "string") el.textContent = t[key];
+        });
+        document.documentElement.lang = lang;
+        document.querySelectorAll(".lang-switch button").forEach(b =>
+            b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach(b => {
+        b.onclick = () => {
+            lang = b.dataset.lang;
+            localStorage.setItem("lang", lang);
+            applyStaticI18n();
+            renderGroups();
+            renderBooks();
+        };
+    });
+
+    /* ========= PDF READER ========= */
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const reader = document.getElementById("reader");
+    const stage = document.getElementById("readerStage");
+    const THEMES = ["day", "sepia", "night"];
+
+    let pdfDoc = null;
+    let pdfZoom = 1.2;
+    const RENDER_SCALE = 2;
+    let themeIdx = 0;
+    let pageDivs = [];
+    let natW = 0, natH = 0;
+    let pageObserver = null;
+
+    async function openReader(url, title) {
+        document.getElementById("readerTitle").textContent = title || "";
+        document.getElementById("rDownload").href = url;
+        reader.classList.add("open");
+        document.body.style.overflow = "hidden";
+        stage.innerHTML = '<div class="reader-loading"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda…</div>';
+        try {
+            pdfDoc = await pdfjsLib.getDocument(url).promise;
+        } catch (e) {
+            try {
+                pdfDoc = await pdfjsLib.getDocument(SAMPLE_PDF).promise;
+                document.getElementById("rDownload").href = SAMPLE_PDF;
+                document.getElementById("readerTitle").textContent = (title || "") + " — (namuna: kitob hali yuklanmagan)";
+            } catch (e2) {
+                stage.innerHTML = '<div class="reader-loading">Faylni ochib bo\'lmadi.<br>PDF mavjudligini yoki internetni tekshiring.</div>';
+                return;
+            }
+        }
+        document.getElementById("rPageTotal").textContent = pdfDoc.numPages;
+        document.getElementById("rPageInput").max = pdfDoc.numPages;
+        document.getElementById("rPageInput").value = 1;
+        await buildPages();
+    }
+
+    async function buildPages() {
+        stage.innerHTML = "";
+        pageDivs = [];
+        if (pageObserver) pageObserver.disconnect();
+        pageObserver = new IntersectionObserver(onIntersect, { root: stage, rootMargin: "400px 0px" });
+
+        const p1 = await pdfDoc.getPage(1);
+        const vp = p1.getViewport({ scale: 1 });
+        natW = vp.width; natH = vp.height;
+
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+            const div = document.createElement("div");
+            div.className = "pdf-page";
+            div.dataset.page = i;
+            div.dataset.rendered = "0";
+            div.style.aspectRatio = (natW / natH).toFixed(4);
+            pageDivs.push(div);
+            stage.appendChild(div);
+            pageObserver.observe(div);
+        }
+        applyZoom();
+    }
+
+    function onIntersect(entries) {
+        entries.forEach(en => {
+            if (en.isIntersecting && en.target.dataset.rendered === "0") {
+                renderPage(parseInt(en.target.dataset.page, 10), en.target);
+            }
+        });
+    }
+
+    async function renderPage(num, div) {
+        div.dataset.rendered = "1";
+        const page = await pdfDoc.getPage(num);
+        const vp = page.getViewport({ scale: RENDER_SCALE });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        div.innerHTML = "";
+        div.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    }
+
+    function applyZoom() {
+        const w = Math.round(natW * pdfZoom);
+        pageDivs.forEach(d => { d.style.width = w + "px"; d.style.maxWidth = "100%"; });
+        document.getElementById("rZoomVal").textContent = Math.round(pdfZoom * 100) + "%";
+    }
+
+    function setZoom(delta) {
+        pdfZoom = Math.min(3, Math.max(0.5, pdfZoom + delta));
+        applyZoom();
+    }
+
+    function goToPage(n) {
+        n = Math.min(pdfDoc.numPages, Math.max(1, n));
+        const div = pageDivs[n - 1];
+        if (div) div.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function updateCurrentPage() {
+        const mid = stage.scrollTop + stage.clientHeight / 2;
+        let cur = 1;
+        for (let i = 0; i < pageDivs.length; i++) {
+            if (pageDivs[i].offsetTop <= mid) cur = i + 1; else break;
+        }
+        document.getElementById("rPageInput").value = cur;
+    }
+
+    function closeReader() {
+        reader.classList.remove("open");
+        document.body.style.overflow = "";
+        stage.innerHTML = "";
+        pdfDoc = null;
+    }
+
+    /* Reader hodisalari */
+    $booksGrid.addEventListener("click", e => {
+        const b = e.target.closest(".open-book");
+        if (b) openReader(b.dataset.pdf, b.dataset.title);
+    });
+    document.getElementById("rClose").onclick = closeReader;
+    document.getElementById("readerExit").onclick = closeReader;
+    document.getElementById("rZoomIn").onclick = () => setZoom(+0.15);
+    document.getElementById("rZoomOut").onclick = () => setZoom(-0.15);
+    document.getElementById("rPrev").onclick = () => goToPage((+document.getElementById("rPageInput").value) - 1);
+    document.getElementById("rNext").onclick = () => goToPage((+document.getElementById("rPageInput").value) + 1);
+    document.getElementById("rPageInput").onchange = (e) => goToPage(+e.target.value);
+    document.getElementById("rTheme").onclick = () => {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+        reader.classList.remove("theme-day", "theme-sepia", "theme-night");
+        reader.classList.add("theme-" + THEMES[themeIdx]);
+    };
+    document.getElementById("rFull").onclick = () => {
+        if (!document.fullscreenElement) reader.requestFullscreen?.();
+        else document.exitFullscreen?.();
+    };
+    stage.addEventListener("scroll", updateCurrentPage, { passive: true });
+
+    document.addEventListener("keydown", e => {
+        if (!reader.classList.contains("open")) return;
+        if (e.key === "Escape") closeReader();
+        else if (e.key === "+" || e.key === "=") setZoom(+0.15);
+        else if (e.key === "-") setZoom(-0.15);
+    });
+
+    /* ===== Ishga tushirish ===== */
+    AOS.init({ duration: 700, easing: "ease-out-cubic", once: true, offset: 80 });
+    applyStaticI18n();
+    renderGroups();
+
+    /* index.html dan ?guruh=english bilan kelinsa — to'g'ridan-to'g'ri ochamiz */
+    const wanted = new URLSearchParams(window.location.search).get("guruh");
+    if (wanted && GROUPS[wanted]) selectGroup(wanted, false);
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Darsliklari</title>
+    <style>*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f9f9f4;
+    color:#111;
+}
+ .navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 7%;
+
+    background:white;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+.logo span{
+    display:block;
+    font-size:14px;
+}
+
+nav{
+    display:flex;
+    gap:40px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#111;
+    font-weight:500;
+}
+
+.login-btn{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+
+    background:#22c55e;
+    color:white;
+
+    cursor:pointer;
+} 
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:60px 7%;
+}    
+.hero-text{
+    width:50%;
+}
+
+.hero-text h1{
+    font-size:70px;
+    line-height:1.1;
+
+    margin-bottom:25px;
+}
+
+.hero-text span{
+    color:#22c55e;
+}
+
+.hero-text p{
+    font-size:20px;
+    line-height:1.7;
+
+    color:#444;
+
+    margin-bottom:35px;
+}    
+    .buttons{
+    display:flex;
+    gap:20px;
+}
+
+.primary-btn{
+    padding:16px 30px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#22c55e;
+    color:white;
+
+    font-size:16px;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.primary-btn:hover{
+    transform:translateY(-3px);
+}
+
+.secondary-btn{
+    padding:16px 30px;
+
+    border:2px solid #22c55e;
+    border-radius:14px;
+
+    background:transparent;
+
+    cursor:pointer;
+}
+RIGHT IMAGE
+.hero-image{
+    position:relative;
+    width:45%;
+
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:450px;
+
+    position:relative;
+    z-index:2;
+}
+
+.green-bg{
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    background:#d9f99d;
+
+    border-radius:45% 55% 60% 40%;
+
+    top:60px;
+
+    z-index:1;
+}
+        .features{
+    width:85%;
+
+    margin:auto;
+    margin-top:40px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:35px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.07);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#666;
+} 
+    @media (max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text{
+        width:100%;
+    }
+
+    .hero-text h1{
+        font-size:42px;
+    }
+
+    .hero-text p{
+        font-size:18px;
+    }
+
+    .buttons{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .hero-image{
+        width:100%;
+        margin-top:50px;
+    }
+
+    .green-bg{
+        width:300px;
+        height:300px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            Maktab
+            <span>Darsliklari</span>
+        </div>
+
+        <nav>
+            <a href="#">Kutubxona</a>
+            <a href="#">Kundalik.com</a>
+            <a href="#">Telegram</a>
+        </nav>
+
+        <button class="login-btn">
+            Kirish
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <!-- LEFT -->
+        <div class="hero-text">
+
+            <h1>
+                Maktab darsliklarini
+                ajoyib sifatda
+                <span>toping!</span>
+            </h1>
+
+            <p>
+                Endi darslik izlab vaqt sarflamang.
+                Biz siz uchun barcha kerakli
+                kitoblarni bir joyga to‘pladik.
+            </p>
+
+            <div class="buttons">
+
+                <button class="primary-btn">
+                    Darsliklarni ko‘rish
+                </button>
+
+                <button class="secondary-btn">
+                    Qanday ishlaydi?
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT -->
+        <div class="hero-image">
+
+            <div class="green-bg"></div>
+
+            <img src="student.png" alt="student">
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="card">
+            <h3>Bepul va ochiq</h3>
+            <p>Barcha darsliklar bepul</p>
+        </div>
+
+        <div class="card">
+            <h3>Yuqori sifat</h3>
+            <p>Sifatli PDF formatlar</p>
+        </div>
+
+        <div class="card">
+            <h3>Qulay qidiruv</h3>
+            <p>Tez va oson</p>
+        </div>
+
+        <div class="card">
+            <h3>Doimiy yangilanish</h3>
+            <p>Eng so‘nggi nashrlar</p>
+        </div>
+
+    </section>
+
+</body>
+</html>

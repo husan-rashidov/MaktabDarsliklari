@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maktab Darsliklari — 1-11 sinflar uchun barcha darsliklarni bir joydan oson, tez va bepul toping.">
+    <title>Maktab Darsliklari — Barcha sinflar uchun kitoblar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --blue: #2865ff;
+            --blue-dark: #1a47c4;
+            --blue-deep: #0c1e4e;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --bg: #e9eefb;
+            --surface: #ffffff;
+            --line: #e6ebf5;
+            --gold: #f5b301;
+            --radius: 18px;
+            --shadow-sm: 0 4px 14px rgba(15, 23, 42, .06);
+            --shadow-md: 0 14px 40px rgba(40, 101, 255, .14);
+            --shadow-lg: 0 30px 70px rgba(12, 30, 78, .18);
+            --container: 1180px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Manrope', system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        .container {
+            width: min(100% - 40px, var(--container));
+            margin-inline: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--blue-dark); box-shadow: 0 20px 45px rgba(40,101,255,.32); }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, .35);
+            backdrop-filter: blur(4px);
+        }
+        .btn-ghost:hover { background: rgba(255, 255, 255, .22); transform: translateY(-3px); }
+
+        /* ===== O'yinlar tugmasi — neon gaming uslub ===== */
+        .btn-game .game-ico {
+            font-size: 1.3em;
+            color: #ffffff;                 /* odatda toza oq */
+            transition: color .25s ease, text-shadow .25s ease, transform .25s ease;
+        }
+        .btn-game:hover {
+            background: rgba(225, 77, 255, .20);
+            border-color: #e14dff;
+            box-shadow: 0 0 32px rgba(225, 77, 255, .75), inset 0 0 22px rgba(225, 77, 255, .28);
+            color: #f06bff;
+            text-shadow: 0 0 10px rgba(225, 77, 255, .95), 0 0 20px rgba(225, 77, 255, .6);
+        }
+        /* Hoverда yorqin neon binafsha + yengil kattalashish */
+        .btn-game:hover .game-ico {
+            color: #ec5bff;
+            text-shadow: 0 0 10px rgba(225, 77, 255, 1), 0 0 24px rgba(225, 77, 255, .85);
+            transform: scale(1.12);
+        }
+
+        /* ============ NAVBAR ============ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+            width: min(100% - 48px, 1360px);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand .logo {
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--blue), #5b8bff);
+            color: #fff; font-size: 20px;
+            border-radius: 13px;
+            box-shadow: var(--shadow-md);
+        }
+        .brand b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
+        .brand span { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; letter-spacing: .2px; }
+
+        .nav-links { display: flex; align-items: center; gap: 8px; }
+        .nav-links a.link {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #334155;
+            transition: background .2s, color .2s;
+        }
+        .nav-links a.link i { color: var(--blue); }
+        .nav-links a.link:hover { background: #eef3ff; color: var(--blue); }
+        .nav-links .btn { padding: 11px 22px; font-size: .95rem; }
+
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--ink); cursor: pointer; }
+
+        /* ============ HERO ============ */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(120% 120% at 80% 0%, #3b76ff 0%, var(--blue) 38%, var(--blue-dark) 100%);
+            color: #fff;
+        }
+        .hero::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: radial-gradient(40% 50% at 12% 18%, rgba(255,255,255,.16), transparent 60%);
+            pointer-events: none;
+        }
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 40px;
+            padding: 72px 0 84px;
+        }
+        /* Chap ustunни (matn) bir oz chapга suramiz */
+        .hero-text { margin-left: -16px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 7px 16px; border-radius: 999px;
+            font-size: .85rem; font-weight: 600; margin-bottom: 22px;
+        }
+        .hero-badge i { color: var(--gold); }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .hero h1 .mark { color: #ffd84d; }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.18rem);
+            color: rgba(255,255,255,.9);
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+        .hero-trust { display: flex; align-items: center; gap: 14px; font-size: .9rem; color: rgba(255,255,255,.85); }
+        .avatars { display: flex; }
+        .avatars span {
+            width: 38px; height: 38px; border-radius: 50%;
+            border: 2px solid var(--blue);
+            display: grid; place-items: center;
+            font-weight: 700; font-size: .8rem; color: var(--blue-deep);
+            margin-left: -10px;
+            background: #ffd84d;
+        }
+        .avatars span:first-child { margin-left: 0; }
+        .avatars span:nth-child(2){ background:#7ee2b0; }
+        .avatars span:nth-child(3){ background:#ff9bb3; }
+        .avatars span:nth-child(4){ background:#9bc0ff; }
+
+        .hero-visual { position: relative; display: grid; place-items: center; margin-top: 48px; transform: translateX(16px); }
+        .hero-visual .glow {
+            position: absolute;
+            width: 100%; aspect-ratio: 1; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,.28), transparent 65%);
+        }
+        .hero-visual img {
+            position: relative;
+            width: 520px;
+            max-width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            object-position: 48% center;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, .3);
+            box-shadow: var(--shadow-lg);
+            animation: floaty 5s ease-in-out infinite;
+        }
+        .float-card {
+            position: absolute;
+            background: #fff; color: var(--ink);
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex; align-items: center; gap: 12px;
+            font-weight: 700; font-size: .9rem;
+        }
+        .float-card small { display: block; font-weight: 600; color: var(--muted); font-size: .75rem; }
+        .float-card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 1rem; }
+        .float-card.one { top: 8%; left: -6%; animation: floaty 4s ease-in-out infinite; }
+        .float-card.one .ic { background: #22c55e; }
+        .float-card.two { bottom: 10%; right: -8%; animation: floaty 6s ease-in-out infinite; }
+        .float-card.two .ic { background: var(--gold); }
+        .float-card.three { top: 6%; right: -8%; animation: floaty 5.5s ease-in-out infinite; }
+        .float-card.three .ic { background: var(--blue); }
+
+        @keyframes floaty { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-14px); } }
+
+        .wave { display: block; width: 100%; height: auto; margin-top: -2px; }
+
+        /* ============ STATS ============ */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: -48px;
+            position: relative;
+            z-index: 5;
+        }
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .stat:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .stat b { display: block; font-size: 2rem; font-weight: 800; color: var(--blue); letter-spacing: -1px; }
+        .stat span { color: var(--muted); font-weight: 600; font-size: .92rem; }
+
+        /* ============ SECTION SHELL ============ */
+        section.block { padding: 84px 0; }
+        .section-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
+        .eyebrow {
+            display: inline-block;
+            color: var(--blue);
+            background: #eef3ff;
+            font-weight: 700; font-size: .8rem;
+            letter-spacing: .3px;
+            padding: 6px 14px; border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .section-head h2 {
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+            font-weight: 800; letter-spacing: -.8px;
+            margin-bottom: 14px;
+        }
+        .section-head p { color: var(--muted); font-size: 1.06rem; }
+
+        /* ============ FEATURES ============ */
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+        .feature {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
+        }
+        .feature:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: #cdd9ff; }
+        .feature .ic {
+            width: 58px; height: 58px; border-radius: 16px;
+            display: grid; place-items: center;
+            font-size: 1.5rem; color: #fff; margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--blue), #5b8bff);
+        }
+        .feature:nth-child(2) .ic { background: linear-gradient(135deg, #f5b301, #ffcb52); }
+        .feature:nth-child(3) .ic { background: linear-gradient(135deg, #22c55e, #5be393); }
+        .feature:nth-child(4) .ic { background: linear-gradient(135deg, #8b5cf6, #b794ff); }
+        .feature:nth-child(5) .ic { background: linear-gradient(135deg, #ef4444, #ff7a7a); }
+        .feature:nth-child(6) .ic { background: linear-gradient(135deg, #06b6d4, #4fd6ec); }
+        .feature h3 { font-size: 1.22rem; font-weight: 700; margin-bottom: 8px; }
+        .feature p { color: var(--muted); font-size: .98rem; }
+
+        /* ============ GRADES ============ */
+        .grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 16px; }
+        .grade {
+            background: #eff3fb;
+            border: 1px solid #e0e7f5;
+            border-radius: 16px;
+            padding: 22px 14px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .22s ease;
+        }
+        .grade b { display: block; font-size: 1.7rem; color: var(--blue); letter-spacing: -1px; }
+        .grade span { font-size: .82rem; color: var(--muted); font-weight: 600; }
+        .grade:hover {
+            transform: translateY(-6px);
+            background: var(--blue);
+            border-color: var(--blue);
+            box-shadow: var(--shadow-md);
+        }
+        .grade:hover b, .grade:hover span { color: #fff; }
+
+        /* Qo'shimcha kitoblar — sinf raqamlaridan ajralib tursin */
+        .grade-extra { background: #fff7e6; border-color: #f7e3b5; }
+        .grade-extra b { font-size: 1.4rem; color: #d99a02; }
+        .grade-extra span { line-height: 1.25; }
+        .grade-extra:hover { background: var(--gold); border-color: var(--gold); }
+        .grade-extra:hover b, .grade-extra:hover span { color: #3a2a00; }
+
+        /* ============ HOW / SPLIT ============ */
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .split .media { position: relative; }
+        .split .media img { width: 100%; border-radius: 24px; box-shadow: var(--shadow-lg); }
+        .split .media .tag {
+            position: absolute; bottom: 22px; left: 22px;
+            background: #fff; border-radius: 14px; padding: 14px 18px;
+            box-shadow: var(--shadow-lg); display: flex; gap: 12px; align-items: center;
+        }
+        .split .media .tag i { color: var(--gold); font-size: 1.4rem; }
+        .split .media .tag b { font-size: 1.1rem; }
+        .split .media .tag small { color: var(--muted); display: block; }
+
+        .steps { list-style: none; display: grid; gap: 22px; }
+        .steps li { display: flex; gap: 18px; }
+        .steps .num {
+            flex: none;
+            width: 46px; height: 46px; border-radius: 13px;
+            display: grid; place-items: center;
+            font-weight: 800; color: #fff; font-size: 1.05rem;
+            background: linear-gradient(135deg, var(--blue), #5b8bff);
+            box-shadow: var(--shadow-md);
+        }
+        .steps h4 { font-size: 1.15rem; margin-bottom: 4px; }
+        .steps p { color: var(--muted); font-size: .98rem; }
+
+        /* ============ CTA ============ */
+        .cta-wrap {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(120% 120% at 80% 0%, #3b76ff, var(--blue) 45%, var(--blue-deep));
+            color: #fff;
+            padding: 64px 56px;
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 32px;
+            align-items: center;
+        }
+        .cta-wrap::before {
+            content: ""; position: absolute; right: -60px; top: -60px;
+            width: 260px; height: 260px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
+        }
+        .cta-wrap h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; letter-spacing: -.8px; margin-bottom: 14px; position: relative; }
+        .cta-wrap p { color: rgba(255,255,255,.9); margin-bottom: 28px; max-width: 480px; position: relative; }
+        .cta-actions { display: flex; flex-wrap: wrap; gap: 14px; position: relative; }
+        .cta-img { position: relative; }
+        .cta-img img { width: 100%; border-radius: 20px; box-shadow: var(--shadow-lg); }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--blue-deep);
+            color: #c7d2eb;
+            padding: 64px 0 28px;
+            margin-top: 84px;
+        }
+        .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+        .foot-brand .brand b, .foot-brand .brand span { color: #fff; }
+        .foot-brand p { margin: 18px 0; max-width: 280px; font-size: .95rem; }
+        .socials { display: flex; gap: 12px; }
+        .socials a {
+            width: 42px; height: 42px; border-radius: 12px;
+            display: grid; place-items: center;
+            background: rgba(255,255,255,.08);
+            color: #fff; font-size: 1.05rem;
+            transition: background .2s, transform .2s;
+        }
+        .socials a:hover { background: var(--blue); transform: translateY(-3px); }
+        .foot-col h5 { color: #fff; font-size: 1rem; margin-bottom: 18px; }
+        .foot-col a { display: block; padding: 6px 0; font-size: .94rem; transition: color .2s; }
+        .foot-col a:hover { color: #fff; }
+        .foot-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin-top: 44px; padding-top: 24px;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            font-size: .88rem;
+        }
+
+        /* ============ REVEAL ANIM ============ */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.show { opacity: 1; transform: none; }
+
+        /* ============ TAKLIF MODAL ============ */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 3000;
+            display: grid; place-items: center; padding: 20px;
+            background: rgba(12, 30, 78, .55);
+            backdrop-filter: blur(6px);
+            opacity: 0; visibility: hidden;
+            transition: opacity .28s ease, visibility .28s ease;
+        }
+        .modal-overlay.open { opacity: 1; visibility: visible; }
+
+        .modal {
+            width: 100%; max-width: 520px;
+            max-height: 90vh; overflow-y: auto;
+            background: var(--surface);
+            border-radius: 22px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(24px) scale(.97);
+            transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+        }
+        .modal-overlay.open .modal { transform: none; }
+
+        .modal-head {
+            display: flex; align-items: flex-start; gap: 16px;
+            padding: 26px 28px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+        .modal-head h3 { font-size: 1.32rem; font-weight: 800; letter-spacing: -.4px; }
+        .modal-head p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+        .modal-close {
+            margin-left: auto; flex-shrink: 0;
+            width: 38px; height: 38px; border: none; cursor: pointer;
+            background: #eef3ff; color: var(--muted); font-size: 1.05rem;
+            border-radius: 11px; display: grid; place-items: center;
+            transition: background .2s, color .2s, transform .15s;
+        }
+        .modal-close:hover { background: var(--blue); color: #fff; transform: rotate(90deg); }
+
+        .modal-body { padding: 22px 28px 28px; display: grid; gap: 17px; }
+
+        .field { display: grid; gap: 7px; }
+        .field label { font-weight: 700; font-size: .9rem; }
+        .field label .req { color: #e11d48; }
+        .field label .opt { color: var(--muted); font-weight: 500; font-size: .82rem; }
+        .field input, .field textarea {
+            font-family: inherit; font-size: .95rem; color: var(--ink);
+            padding: 12px 15px;
+            background: #f6f8fe;
+            border: 1.5px solid var(--line);
+            border-radius: 13px;
+            transition: border-color .2s, background .2s, box-shadow .2s;
+        }
+        .field textarea { resize: vertical; min-height: 108px; line-height: 1.55; }
+        .field input:focus, .field textarea:focus {
+            outline: none; background: #fff;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(40, 101, 255, .12);
+        }
+        .field input.invalid, .field textarea.invalid {
+            border-color: #e11d48; background: #fff5f7;
+        }
+        .field small { color: var(--muted); font-size: .78rem; }
+        .field small.counter { justify-self: end; }
+
+        /* Robotlar uchun tuzoq — odam ko'rmaydi */
+        .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+        .form-msg { display: none; font-size: .88rem; font-weight: 600; padding: 12px 15px; border-radius: 13px; }
+        .form-msg.show { display: block; }
+        .form-msg.ok { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+        .form-msg.err { background: #fff5f7; color: #b42318; border: 1px solid #fecdd6; }
+        .form-msg a { color: inherit; text-decoration: underline; font-weight: 800; }
+
+        .modal-submit { justify-content: center; width: 100%; gap: 10px; }
+        .modal-submit[disabled] { opacity: .6; cursor: not-allowed; transform: none !important; box-shadow: var(--shadow-md); }
+
+        body.modal-open { overflow: hidden; }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 960px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 56px 0 70px; }
+            .hero-text { margin-left: 0; }
+            .hero p { margin-inline: auto; }
+            .hero-actions, .hero-trust { justify-content: center; }
+            .hero-visual { max-width: 420px; margin-inline: auto; transform: none; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .features { grid-template-columns: repeat(2, 1fr); }
+            .split { grid-template-columns: 1fr; gap: 36px; }
+            .split .media { order: -1; }
+            .cta-wrap { grid-template-columns: 1fr; text-align: center; padding: 48px 32px; }
+            .cta-actions { justify-content: center; }
+            .cta-img { display: none; }
+            .foot-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 620px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .features { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .foot-grid { grid-template-columns: 1fr; }
+            .float-card { display: none; }
+            .cta-wrap { padding: 40px 22px; }
+            .modal-head { padding: 20px 20px 16px; }
+            .modal-body { padding: 18px 20px 22px; }
+            .modal { max-height: 92vh; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header>
+        <nav class="nav container">
+            <a href="#" class="brand">
+                <span class="logo"><i class="fa-solid fa-book-open"></i></span>
+                <span>
+                    <b>Maktab Darsliklari</b>
+                    <span>Bilim — bir bosishda</span>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a class="link" href="./qoshimcha.html"><i class="fa-solid fa-book"></i> Kutubxona</a>
+                <a class="link" href="https://login.emaktab.uz/" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i> Kundalik.com</a>
+                <a class="link" href="https://t.me/ElektronMaktabDarsliklari" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a>
+                <a class="link" href="#" id="suggestLink"><i class="fa-solid fa-envelope"></i> Takliflar uchun</a>
+                <a class="btn btn-primary" href="./1sinf.html">Kitob topish</a>
+            </div>
+            <button class="menu-toggle" aria-label="Menyu"><i class="fa-solid fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <div class="hero-inner container">
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fa-solid fa-star"></i> O‘zbekistondagi eng katta darslik bazasi</span>
+                <h1>Maktab darsliklarini <span class="mark">ajoyib sifatda</span> bir joydan toping</h1>
+                <p>Endi darslik izlab vaqt sarflamang. 1-11 sinflar uchun barcha kerakli kitoblarni siz uchun bir joyga to‘pladik — oson, tez va mutlaqo bepul.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="./1sinf.html?sinf=1">
+                        <i class="fa-solid fa-magnifying-glass"></i> Kitoblarni topish
+                    </a>
+                    <a class="btn btn-ghost btn-game" href="./oyinlar.html" style="min-width:210px; justify-content:center;"><i class="fa-solid fa-gamepad game-ico"></i> O‘yinlar bo'limi</a>
+                </div>
+                <div class="hero-trust">
+                    <div class="avatars"><span>A</span><span>B</span><span>D</span><span>M</span></div>
+                    <span><b>7 000+</b> o‘quvchi va o‘qituvchi bizga ishonadi</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glow"></div>
+                <img src="./perfect.png" alt="Kitoblarni quchoqlagan o‘quvchi">
+                <div class="float-card one">
+                    <span class="ic"><i class="fa-solid fa-check"></i></span>
+                    <div><b>850+</b><small>Darslik mavjud</small></div>
+                </div>
+                <div class="float-card two">
+                    <span class="ic"><i class="fa-solid fa-bolt"></i></span>
+                    <div><b>Bir necha soniya</b><small>Yuklab olish</small></div>
+                </div>
+                <div class="float-card three">
+                    <span class="ic"><i class="fa-solid fa-thumbs-up"></i></span>
+                    <div><b>Foydalanish</b><small>Juda qulay</small></div>
+                </div>
+            </div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#e9eefb" d="M0,40 C360,90 1080,-10 1440,40 L1440,80 L0,80 Z"></path>
+        </svg>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <div class="container">
+        <div class="stats reveal">
+            <div class="stat"><b>850+</b><span>Darsliklar</span></div>
+            <div class="stat"><b>11</b><span>Sinf bo‘yicha va kutubxona</span></div>
+            <div class="stat"><b>3 000+</b><span>Foydalanuvchi</span></div>
+            <div class="stat"><b>100%</b><span>Bepul</span></div>
+        </div>
+    </div>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="block" id="imkoniyatlar">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Nega aynan biz?</span>
+                <h2>O‘qish uchun kerak bo‘lgan hamma narsa</h2>
+                <p>Darsliklarni qidirish endi muammo emas. Biz jarayonni tez, qulay va ishonchli qildik.</p>
+            </div>
+            <div class="features reveal">
+                <div class="feature">
+                    <div class="ic"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Tez va oson</h3>
+                    <p>Kerakli darslikni bir necha soniyada toping va to‘g‘ridan-to‘g‘ri yuklab oling.</p>
+                </div>
+                <div class="feature">
+                    <div class="ic"><i class="fa-solid fa-gift"></i></div>
+                    <h3>Butunlay bepul</h3>
+                    <p>Barcha darsliklar to‘liq bepul. Hech qanday yashirin to‘lov yoki obuna yo‘q.</p>
+                </div>
+                <div class="feature">
+                    <div class="ic"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Barcha sinflar</h3>
+                    <p>1-sinfdan 11-sinfgacha — barcha fanlar bo‘yicha to‘liq to‘plam bir joyda.</p>
+                </div>
+                <div class="feature">
+                    <div class="ic"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Istalgan qurilmada</h3>
+                    <p>Telefon, planshet yoki kompyuter — sayt barcha qurilmalarda mukammal ishlaydi.</p>
+                </div>
+                <div class="feature">
+                    <div class="ic"><i class="fa-solid fa-certificate"></i></div>
+                    <h3>Rasmiy nashrlar</h3>
+                    <p>Faqat vazirlik tasdiqlagan, dolzarb va eng so‘nggi nashrdagi darsliklar.</p>
+                </div>
+                <div class="feature">
+                    <div class="ic"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Doimiy qo‘llab-quvvatlash</h3>
+                    <p>Telegram kanalimiz orqali yangiliklar va tezkor yordam doim siz bilan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GRADES ============ -->
+    <section class="block" id="sinflar" style="background:#fff;">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Sinflar</span>
+                <h2>Sinfingizni tanlang</h2>
+                <p>O‘z sinfingizni bosing va shu sinfga tegishli barcha darsliklar ro‘yxatini oching.</p>
+            </div>
+            <div class="grades reveal">
+                <a class="grade" href="./1sinf.html?sinf=1"><b>1</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=2"><b>2</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=3"><b>3</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=4"><b>4</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=5"><b>5</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=6"><b>6</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=7"><b>7</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=8"><b>8</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=9"><b>9</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=10"><b>10</b><span>sinf</span></a>
+                <a class="grade" href="./1sinf.html?sinf=11"><b>11</b><span>sinf</span></a>
+                <a class="grade grade-extra" href="./qoshimcha.html"><b><i class="fa-solid fa-book-bookmark"></i></b><span>Kutubxona</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="block">
+        <div class="container">
+            <div class="split">
+                <div class="media reveal">
+                    <img src="./boybook.webp" alt="Kutubxonada kitoblar ko‘tarib turgan o‘quvchi">
+                    <div class="tag">
+                        <i class="fa-solid fa-star"></i>
+                        <div><b>4.9 / 5</b><small>O‘quvchilar bahosi</small></div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <span class="eyebrow">Qanday ishlaydi?</span>
+                    <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem); font-weight:800; letter-spacing:-.6px; margin-bottom:28px;">Atigi 3 ta oddiy qadam</h2>
+                    <ul class="steps">
+                        <li>
+                            <span class="num">1</span>
+                            <div><h4>Sinfingizni tanlang</h4><p>Yuqoridagi ro‘yxatdan o‘z sinfingizni bir bosishda tanlang.</p></div>
+                        </li>
+                        <li>
+                            <span class="num">2</span>
+                            <div><h4>Kerakli fanni toping</h4><p>Matematika, ona tili, tarix — barcha fanlar bo‘yicha darsliklar ro‘yxati ochiladi.</p></div>
+                        </li>
+                        <li>
+                            <span class="num">3</span>
+                            <div><h4>Online o'qing yoki yuklab oling</h4><p>Darslikni telefon yoki kompyuteringizga bepul yuklab oling yoki online o‘qishni boshlang.</p></div>
+                        </li>
+                    </ul>
+                    <a class="btn btn-primary" style="margin-top:30px;" href="./1sinf.html?sinf=1">
+                        <i class="fa-solid fa-magnifying-glass"></i> Hoziroq boshlash
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="container">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="#" class="brand">
+                        <span class="logo"><i class="fa-solid fa-book-open"></i></span>
+                        <span><b>Maktab Darsliklari</b><span>Bilim — bir bosishda</span></span>
+                    </a>
+                    <p>O‘zbekiston maktab o‘quvchilari va o‘qituvchilari uchun barcha darsliklarni bir joyga to‘plagan bepul platforma.</p>
+                    <div class="socials">
+                        <a href="https://t.me/ElektronMaktabDarsliklari" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://www.facebook.com/share/1ECyKcJTRo/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/in/husan-rashidov-729a58349/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://unilibrary.uz/" target="_blank" rel="noopener" aria-label="Kutubxona"><i class="fa-solid fa-book"></i></a>
+                        <a href="https://login.emaktab.uz/" target="_blank" rel="noopener" aria-label="Kundalik"><i class="fa-solid fa-graduation-cap"></i></a>
+                    </div>
+                </div>
+                <div class="foot-col">
+                    <h5>Bo‘limlar</h5>
+                    <a href="#imkoniyatlar">Imkoniyatlar</a>
+                    <a href="#sinflar">Sinflar</a>
+                    <a href="./1sinf.html?sinf=1">Kitob topish</a>
+                </div>
+                <div class="foot-col">
+                    <h5>Foydali</h5>
+                    <a href="./qoshimcha.html">Kutubxona</a>
+
+                    <a href="https://login.emaktab.uz/" target="_blank" rel="noopener">Kundalik.com</a>
+                    <a href="https://t.me/ElektronMaktabDarsliklari" target="_blank" rel="noopener">Telegram kanal</a>
+                </div>
+                <div class="foot-col">
+                    <h5>Bog‘lanish</h5>
+                    <a href="mailto:edarslik.uz@gmail.com">edarslik.uz@gmail.com</a>
+                    <a href="tel:+998500269582">+998 50 026 95 82</a>
+                    <a href="#">Toshkent, O‘zbekiston</a>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2026 Maktab Darsliklari. Barcha huquqlar himoyalangan.</span>
+                <span>Mehr bilan O‘zbekistonda yaratildi 🇺🇿</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ TAKLIF MODAL ============ -->
+    <div class="modal-overlay" id="suggestModal" role="dialog" aria-modal="true" aria-labelledby="suggestTitle">
+        <div class="modal">
+            <div class="modal-head">
+                <div>
+                    <h3 id="suggestTitle">Saytimiz haqida fikringiz</h3>
+                    <p>Kitob topolmadingizmi? Nimadir noqulaymi? Yozing — o‘qiymiz.</p>
+                </div>
+                <button class="modal-close" id="suggestClose" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form class="modal-body" id="suggestForm" novalidate>
+                <div class="field">
+                    <label for="sgName">Ismingiz <span class="req">*</span></label>
+                    <input id="sgName" type="text" maxlength="60" placeholder="Masalan: Aziz" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="sgContact">Aloqa <span class="opt">— ixtiyoriy</span></label>
+                    <input id="sgContact" type="text" maxlength="80" placeholder="@telegram yoki email">
+                    <small>Sizga javob berishimiz uchun kerak</small>
+                </div>
+
+                <div class="field">
+                    <label for="sgText">Fikr yoki taklifingiz <span class="req">*</span></label>
+                    <textarea id="sgText" rows="5" maxlength="1000" placeholder="Masalan: 7-sinf fizika kitobi yo‘q ekan, qo‘shsangiz..." required></textarea>
+                    <small class="counter"><span id="sgCount">0</span> / 1000</small>
+                </div>
+
+                <!-- Robotlar uchun tuzoq: odam buni ko'rmaydi, bot to'ldiradi -->
+                <input class="trap" id="sgTrap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <p class="form-msg" id="sgMsg" role="status" aria-live="polite"></p>
+
+                <button type="submit" class="btn btn-primary modal-submit" id="sgSubmit">
+                    <i class="fa-solid fa-paper-plane"></i> Yuborish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ============ TAKLIF FORMASI ============ */
+        (function () {
+            const TG_TOKEN = '8722475801:AAF42s_62DAMQcHI-_FGWhPaoCc-R6pYrlQ';
+            const TG_CHAT_ID = '6878505054';
+            const FALLBACK_EMAIL = 'alexjordon808@gmail.com';
+            const COOLDOWN_MS = 60000;   // bir yuborgandan keyin kutish vaqti
+
+            const modal = document.getElementById('suggestModal');
+            const form = document.getElementById('suggestForm');
+            const msg = document.getElementById('sgMsg');
+            const submit = document.getElementById('sgSubmit');
+            const fName = document.getElementById('sgName');
+            const fContact = document.getElementById('sgContact');
+            const fText = document.getElementById('sgText');
+            const trap = document.getElementById('sgTrap');
+            const counter = document.getElementById('sgCount');
+            let lastFocus = null;
+
+            /* ---- ochish / yopish ---- */
+            function openModal(e) {
+                if (e) e.preventDefault();
+                lastFocus = document.activeElement;
+                // mobil menyu ochiq bo'lsa — yopamiz
+                const navLinks = document.querySelector('.nav-links');
+                if (window.innerWidth <= 620) navLinks.style.display = 'none';
+                msg.className = 'form-msg';   // eski xabarni tozalaymiz
+                modal.classList.add('open');
+                document.body.classList.add('modal-open');
+                setTimeout(() => fName.focus(), 300);
+            }
+            function closeModal() {
+                modal.classList.remove('open');
+                document.body.classList.remove('modal-open');
+                if (lastFocus) lastFocus.focus();
+            }
+
+            document.getElementById('suggestLink').addEventListener('click', openModal);
+            document.getElementById('suggestClose').addEventListener('click', closeModal);
+            modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+
+            /* ---- belgilar sanagichi ---- */
+            fText.addEventListener('input', () => {
+                counter.textContent = fText.value.length;
+                fText.classList.remove('invalid');
+            });
+            fName.addEventListener('input', () => fName.classList.remove('invalid'));
+
+            function show(kind, html) {
+                msg.className = 'form-msg show ' + kind;
+                msg.innerHTML = html;
+            }
+
+            /* ---- yuborish ---- */
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+
+                // 1) robot tuzog'i — odam bu maydonni ko'rmaydi, demak to'ldirgan bo'lsa bot
+                if (trap.value) { closeModal(); return; }
+
+                // 2) kutish vaqti
+                const last = +localStorage.getItem('sgLastSent') || 0;
+                const wait = COOLDOWN_MS - (Date.now() - last);
+                if (wait > 0) {
+                    show('err', 'Endigina yubordingiz. Iltimos ' + Math.ceil(wait / 1000) + ' soniyadan keyin urinib ko‘ring.');
+                    return;
+                }
+
+                // 3) tekshiruv
+                const name = fName.value.trim();
+                const contact = fContact.value.trim();
+                const text = fText.value.trim();
+
+                if (name.length < 2) {
+                    fName.classList.add('invalid'); fName.focus();
+                    show('err', 'Ismingizni yozing.'); return;
+                }
+                if (text.length < 10) {
+                    fText.classList.add('invalid'); fText.focus();
+                    show('err', 'Fikringizni biroz batafsilroq yozing (kamida 10 ta belgi).'); return;
+                }
+
+                // 4) xabarni yig'amiz
+                const body =
+                    '📩 Yangi taklif — Maktab Darsliklari\n\n' +
+                    '👤 Ism: ' + name + '\n' +
+                    '📞 Aloqa: ' + (contact || 'ko‘rsatilmagan') + '\n\n' +
+                    '💬 Fikri:\n' + text + '\n\n' +
+                    '🕒 ' + new Date().toLocaleString('uz-UZ');
+
+                submit.disabled = true;
+                submit.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Yuborilmoqda...';
+                show('ok', 'Yuborilmoqda...');
+
+                try {
+                    const res = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ chat_id: TG_CHAT_ID, text: body })
+                    });
+                    const data = await res.json();
+                    if (!data.ok) throw new Error(data.description || 'xato');
+
+                    localStorage.setItem('sgLastSent', Date.now());
+                    form.reset();
+                    counter.textContent = '0';
+                    show('ok', '✅ Rahmat! Fikringiz yetib bordi. Aloqa qoldirgan bo‘lsangiz — javob beramiz.');
+                    setTimeout(closeModal, 2600);
+                } catch (err) {
+                    // Zaxira yo'l: matnni nusxalab, email manzilini ko'rsatamiz
+                    let copied = false;
+                    try { await navigator.clipboard.writeText(body); copied = true; } catch (_) { }
+                    show('err',
+                        'Xabar yuborilmadi — internetda muammo bo‘lishi mumkin.<br>' +
+                        (copied ? 'Matningiz nusxalandi. ' : '') +
+                        'Iltimos <a href="mailto:' + FALLBACK_EMAIL + '">' + FALLBACK_EMAIL + '</a> ga yuboring.');
+                } finally {
+                    submit.disabled = false;
+                    submit.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Yuborish';
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        // Scroll reveal
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+        }, { threshold: .12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // Mobile menu toggle (simple show/hide)
+        const toggle = document.querySelector('.menu-toggle');
+        const links = document.querySelector('.nav-links');
+        toggle.addEventListener('click', () => {
+            const open = links.style.display === 'flex';
+            links.style.display = open ? 'none' : 'flex';
+            links.style.flexDirection = 'column';
+            links.style.position = 'absolute';
+            links.style.top = '76px';
+            links.style.right = '20px';
+            links.style.background = '#fff';
+            links.style.padding = '16px';
+            links.style.borderRadius = '16px';
+            links.style.boxShadow = '0 20px 50px rgba(15,23,42,.15)';
+        });
+    </script>
+</body>
+
+</html>
