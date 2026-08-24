@@ -1,0 +1,23 @@
+[
+  {
+    "AllowedOrigins": [
+      "https://*.vercel.app",
+      "http://localhost:*",
+      "http://127.0.0.1:*"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "HEAD"
+    ],
+    "AllowedHeaders": [
+      "range",
+      "content-type"
+    ],
+    "ExposeHeaders": [
+      "content-length",
+      "content-range",
+      "accept-ranges"
+    ],
+    "MaxAgeSeconds": 3600
+  }
+]
