@@ -302,6 +302,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="./config.js"></script>
     <script>
     /* ========= INTERFEYS TARJIMALARI ========= */
     const I18N = {
@@ -446,7 +447,7 @@
 
         list.forEach((b, i) => {
             const st = styleFor(b.title);
-            const pdf = "./" + b.file;
+            const pdf = (window.PDF_BASE || "./") + b.file;
             const titleAttr = (b.title || "").replace(/"/g, "&quot;");
             const cover = st.img
                 ? `<img class="cover-img" src="${st.img}" alt="${b.title}" loading="lazy" data-grad="${st.grad}" data-icon="${st.icon}" data-title="${titleAttr}" onerror="imgFallback(this)">`

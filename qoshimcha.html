@@ -325,6 +325,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="./config.js"></script>
     <script>
     /* ========= INTERFEYS TARJIMALARI ========= */
     const I18N = {
@@ -619,7 +620,7 @@
             /* Fayl nomlarida bo'sh joy va apostrof bor ("Oq to'plam.pdf") — URL uchun kodlaymiz.
                Har bir yo'l bo'lagini alohida kodlaymiz, "/" saqlanadi (masalan "newbook/kitob.pdf") */
             const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
-            const pdf = "./" + enc(b.file);
+            const pdf = (window.PDF_BASE || "./") + enc(b.file);
             const title = b.title || `${g.title} — ${t.gradeLabel(b.grade)}`;
             /* Kitob sinfga bog'liq bo'lsa — sinf yorlig'i, aks holda o'z yorlig'i yoki "To'plam" */
             const badge = pick(b.badge, b.grade ? t.gradeLabel(b.grade) : t.collection);

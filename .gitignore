@@ -25,3 +25,5 @@ node_modules/
 
 # Vercel
 .vercel/
+
+pdf-manifest.txt
