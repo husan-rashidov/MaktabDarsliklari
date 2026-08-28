@@ -58,7 +58,12 @@ export async function serveBook(key, opts) {
     headers.set("content-type", "application/pdf");
     headers.set("accept-ranges", "bytes");
     headers.set("content-disposition", "inline");
-    headers.set("cache-control", "public, max-age=31536000, immutable");
+    /* Muhim: javob "range" ga bog'liq. Umumiy kesh (CDN) uni Range
+       sarlavhasi bo'yicha ajratmaydi - bir marta 100 baytlik bo'lak
+       keshlansa, keyin hamma so'rovga o'sha qaytadi va PDF buziladi.
+       Shuning uchun "private": faqat brauzer keshlaydi, CDN emas. */
+    headers.set("cache-control", "private, max-age=86400");
+    headers.set("vary", "range");
     headers.set("x-book-proxy", "1");
 
     for (const h of ["content-length", "content-range", "etag", "last-modified"]) {

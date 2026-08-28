@@ -33,6 +33,12 @@ GitHub ga yo'naltiriladi, to'liq fayl Vercel dan o'tmaydi.
 (`disableStream`, `disableAutoFetch`, 256 KB bo'laklar). Bu muhim: Vercel
 funksiyasi javobining hajmi cheklangan.
 
+**Kesh haqida.** Proxy javoblari `Cache-Control: private` bilan qaytadi -
+ya'ni ularni faqat brauzer keshlaydi, Vercel CDN emas. Sababi: javob
+`Range` sarlavhasiga bog'liq, CDN esa uni kalitga qo'shmaydi. `public`
+qilib qo'yilsa, bir marta keshlangan 100 baytlik bo'lak keyin hamma
+so'rovga qaytariladi va pdf.js "Invalid PDF structure" deydi.
+
 ### Release dagi nomlar
 
 Kitoblar bitta release da (`books-v1`), lekin nomlari guruhlangan:
