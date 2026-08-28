@@ -30,7 +30,7 @@ export default async function handler(req) {
     if (!asset) {
         return new Response("Kitob topilmadi: " + key, {
             status: 404,
-            headers: { "content-type": "text/plain; charset=utf-8" },
+            headers: { "content-type": "text/plain; charset=utf-8", "x-book-proxy": "1" },
         });
     }
 
@@ -38,19 +38,30 @@ export default async function handler(req) {
 
     // Yuklab olish — to'g'ridan-to'g'ri GitHub ga
     if (url.searchParams.get("dl") === "1") {
-        return Response.redirect(target, 302);
+        return new Response(null, {
+            status: 302,
+            headers: { location: target, "x-book-proxy": "1" },
+        });
     }
 
     const range = req.headers.get("range");
-    const upstream = await fetch(target, {
-        headers: range ? { range } : {},
-        redirect: "follow",
-    });
+    let upstream;
+    try {
+        upstream = await fetch(target, {
+            headers: range ? { range } : {},
+            redirect: "follow",
+        });
+    } catch (e) {
+        return new Response("Manbaga ulanib bo'lmadi: " + (e && e.message), {
+            status: 502,
+            headers: { "content-type": "text/plain; charset=utf-8", "x-book-proxy": "1" },
+        });
+    }
 
     if (!upstream.ok && upstream.status !== 206) {
         return new Response("Manbadan olib bo'lmadi (" + upstream.status + ")", {
             status: 502,
-            headers: { "content-type": "text/plain; charset=utf-8" },
+            headers: { "content-type": "text/plain; charset=utf-8", "x-book-proxy": "1" },
         });
     }
 
@@ -60,6 +71,7 @@ export default async function handler(req) {
     // Brauzerda ochilsin, majburiy yuklab olinmasin
     headers.set("content-disposition", "inline");
     headers.set("cache-control", "public, max-age=31536000, immutable");
+    headers.set("x-book-proxy", "1");
 
     for (const h of ["content-length", "content-range", "etag", "last-modified"]) {
         const v = upstream.headers.get(h);

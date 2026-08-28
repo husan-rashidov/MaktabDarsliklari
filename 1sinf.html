@@ -447,7 +447,8 @@
 
         list.forEach((b, i) => {
             const st = styleFor(b.title);
-            const pdf = (window.PDF_BASE || "./") + b.file;
+            const pdf = window.bookUrl ? window.bookUrl(b.file) : ("./" + b.file);
+            const fileAttr = (b.file || "").replace(/"/g, "&quot;");
             const titleAttr = (b.title || "").replace(/"/g, "&quot;");
             const cover = st.img
                 ? `<img class="cover-img" src="${st.img}" alt="${b.title}" loading="lazy" data-grad="${st.grad}" data-icon="${st.icon}" data-title="${titleAttr}" onerror="imgFallback(this)">`
@@ -465,7 +466,7 @@
                     <h3>${b.title}</h3>
                     <p>${currentClass}-${I18N.uz.classLabel}</p>
                     <div class="book-actions">
-                        <button class="btn btn-primary open-book" data-pdf="${pdf}" data-title="${titleAttr}"><i class="fa-solid fa-book-open"></i> ${t.open}</button>
+                        <button class="btn btn-primary open-book" data-pdf="${pdf}" data-file="${fileAttr}" data-title="${titleAttr}"><i class="fa-solid fa-book-open"></i> ${t.open}</button>
                         <a href="${pdf}" download class="btn btn-soft"><i class="fa-solid fa-download"></i> ${t.download}</a>
                     </div>
                 </div>`;
@@ -529,25 +530,36 @@
     let natW = 0, natH = 0;     // sahifaning tabiiy o'lchami
     let pageObserver = null;
 
-    async function openReader(url, title) {
+    async function openReader(url, title, file) {
         document.getElementById("readerTitle").textContent = title || "";
         document.getElementById("rDownload").href = (window.pdfDownloadUrl ? window.pdfDownloadUrl(url) : url);
         reader.classList.add("open");
         document.body.style.overflow = "hidden";
         stage.innerHTML = '<div class="reader-loading"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda…</div>';
-        try {
-            pdfDoc = await pdfjsLib.getDocument(Object.assign({ url: url }, window.PDF_OPTS || {})).promise;
-        } catch (e) {
-            // Mahalliy darslik topilmadi — namunaga qaytamiz
+        pdfDoc = null;
+        let lastErr = null;
+        /* Bir ko'rinish ishlamasa, ikkinchisini sinaymiz (config.js dagi BOOK_MODES). */
+        for (let attempt = 0; attempt < 3; attempt++) {
             try {
-                pdfDoc = await pdfjsLib.getDocument(SAMPLE_PDF).promise;
-                document.getElementById("rDownload").href = SAMPLE_PDF;
-                document.getElementById("readerTitle").textContent = (title || "") + " — (namuna: darslik hali yuklanmagan)";
-            } catch (e2) {
-                stage.innerHTML = '<div class="reader-loading">Faylni ochib bo\'lmadi.<br>PDF mavjudligini yoki internetni tekshiring.</div>';
-                return;
+                pdfDoc = await pdfjsLib.getDocument(Object.assign({ url: url }, window.PDF_OPTS || {})).promise;
+                break;
+            } catch (e) {
+                lastErr = e;
+                const next = (file && window.bookUrlNext) ? window.bookUrlNext(file) : null;
+                if (!next) break;
+                window.BOOK_MODE++;
+                url = next;
+                document.getElementById("rDownload").href = window.pdfDownloadUrl(url);
             }
         }
+
+        if (!pdfDoc) {
+            const why = window.bookError ? window.bookError(lastErr) : "";
+            stage.innerHTML = "<div class=\"reader-loading\">Faylni ochib bo'lmadi.<br>" + why +
+                '<br><small>Tekshirish: <a href="/api/health" target="_blank" rel="noopener">/api/health</a></small></div>';
+            return;
+        }
+
         document.getElementById("rPageTotal").textContent = pdfDoc.numPages;
         document.getElementById("rPageInput").max = pdfDoc.numPages;
         document.getElementById("rPageInput").value = 1;
@@ -633,7 +645,7 @@
     /* Reader hodisalari */
     $booksGrid.addEventListener("click", e => {
         const b = e.target.closest(".open-book");
-        if (b) openReader(b.dataset.pdf, b.dataset.title);
+        if (b) openReader(b.dataset.pdf, b.dataset.title, b.dataset.file);
     });
     document.getElementById("rClose").onclick = closeReader;
     document.getElementById("readerExit").onclick = () => {
